@@ -76,7 +76,7 @@ test("before the swing: who came, and what was at stake", () => {
   assert.equal(team, 0);
   assert.equal(steps[0].title, "Early came to Late");
   assert.match(steps[0].text, /Early were 146 m away, Late 89 m\. 5 against 6\. Not there: Warden\./);
-  assert.match(steps[1].text, /above 67% odds in the fight\. The usual here is 69%, so it was close\.$/);
+  assert.match(steps[1].text, /so it takes 67%\. The usual here is 69%, so it was close\.$/);
   assert.deepEqual(steps[1].lines.map(({ path }) => path[0]), [0.93, 0.81, 0.57]);
   assert.equal(steps[2].text, "81% to win the match. Next mid boss: Early 56%, Late 28%.");
   assert.match(live.text, /^19 s from .* Of the 4 Early players there, none pulled back\.$/);
@@ -145,7 +145,7 @@ test("broadcast: a good fight that was lost", () => {
   ]);
   assert.deepEqual(before.steps[0].seconds, [1944, 1959]);
   assert.equal(before.steps[1].text, "4 against 3 at the start, more on the way. Items 32k each against 24k.");
-  assert.equal(before.steps[2].text, "It is worth it if their odds in the fight are above 67%.");
+  assert.equal(before.steps[2].text, "A win adds 12 points to their match odds and a loss costs 24, so it takes 67%.");
   assert.deepEqual(before.steps[2].lines.map(({ words, tone }) => [words, tone]), [
     ["Match 93%  if they win the fight", "good"],
     ["Match 81%  if little happens", "even"],

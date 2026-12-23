@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chanceTick, fightOdds, fightSteps, neededText, oddsText, ownPart, rate, reasons, sides, summary, trackRecord, verdict } from "./fights.js";
+import { chanceTick, fightOdds, fightSteps, neededBecause, neededSource, oddsText, ownPart, rate, reasons, sides, summary, trackRecord, verdict } from "./fights.js";
 import { fromSideOf } from "./side.js";
 
 const worth = { won: 0.7, quiet: 0.5, lost: 0.35, break_even: 0.43 };
@@ -59,7 +59,7 @@ test("the steps say what the odds are based on and what the fight cost", () => {
   assert.equal(odds.title, "3 against 4 at the start, 1 and 0 more on the way");
   assert.equal(odds.text, "Items 8k each against 11k.");
   assert.deepEqual(odds.lines.map(({ tone }) => tone), ["good", "even", "bad"]);
-  assert.match(risk.text, /above 43%/);
+  assert.match(risk.text, /adds 20 points .* costs 15, so 43% is enough/);
   assert.equal(result.title, "Lost: 1 kill, 4 deaths.");
   assert.match(result.text, /50% → 40% a minute later\. You: 0 kills, 1 death\.$/);
   assert.match(fightSteps({ ...fight, took_part: [6, 5] }, 1)[2].text, /It grew to at least 6 against 5\.$/);
@@ -98,8 +98,18 @@ test("how often such odds came true is told for the side asked about", () => {
 });
 
 test("the needed odds are explained by what a fight can win and lose", () => {
-  assert.match(neededText(fight), /went on to win 50%.*70% \(\+20\).*35% \(−15\).*above 43%/);
-  assert.match(neededText({ worth: [null, null] }), /Too few/);
+  assert.deepEqual(neededBecause(fight), {
+    title: "Why does it need 43%?",
+    rows: [
+      { label: "If you win the fight", detail: "Match 50% → 70%", points: 20 },
+      { label: "If you lose it", detail: "Match 50% → 35%", points: -15 },
+    ],
+    text: "A win gives more than a loss takes, so you can lose more of these fights than you win. At 43% the wins and losses cancel out. At your 30% a fight like this costs about 5 points on average.",
+  });
+  assert.match(neededBecause({ ...fight, chance: 0.9, worth: [mirror] }).text, /have to win more .* adds about 12 points/);
+  assert.match(neededBecause({ ...fight, chance: 0.43 }).text, /next to nothing/);
+  assert.equal(neededBecause({ worth: [null, null] }), null);
+  assert.match(neededSource({ worth: [null, null] }), /Too few/);
 });
 
 test("the match chance moves from before the fight to a minute after it", () => {

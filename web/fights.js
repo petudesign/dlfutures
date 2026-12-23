@@ -1,7 +1,7 @@
 // What to say about the fights of one's own match. The match is already turned so that the
 // player's team is team 0 (see side.js). The odds are the team's: nobody is blamed.
 
-import { CLOSE_CALL, VERDICTS, verdictOf } from "./verdicts.js";
+import { CLOSE_CALL, VERDICTS, priceOf, priceText, verdictOf } from "./verdicts.js";
 
 const FORK_TICKS = 4; // the two minutes that `worth` is counted over
 
@@ -61,7 +61,7 @@ export function fightSteps(fight, hero) {
   });
   steps.push({
     title: tone ? `${VERDICTS[tone]}${tone === "close" ? "" : " for the team"}.` : (fight.home === 0 ? "Defending your base." : "The fight."),
-    text: tone ? `It is worth it if the odds in the fight are above ${percent(worth.break_even)}.` : fight.home === 0 ? "There may have been nowhere to go, so the choice is not judged." : "",
+    text: tone ? priceText(worth, "your") : fight.home === 0 ? "There may have been nowhere to go, so the choice is not judged." : "",
     tone: tone ?? "even",
     seconds: [fight.contact_s, map.to_s],
   });
@@ -131,12 +131,28 @@ export function trackRecord({ chance, contact_s: contact }, tested) {
   return told;
 }
 
-/** Why the odds had to be what they had to be, or "" if that is not known. */
-export function neededText({ worth: [worth] }) {
+/**
+ * Why the odds had to be what they had to be: { title, rows, text }. The rows look like those of
+ * `reasons`. Null if that is not known.
+ */
+export function neededBecause({ chance, worth: [worth] }) {
+  if (!worth) return null;
+  const { gain, cost } = priceOf(worth);
+  const row = (label, share, points) => ({ label, detail: `Match ${percent(worth.quiet)} → ${percent(share)}`, points });
+  const uneven = gain > cost ? "A win gives more than a loss takes, so you can lose more of these fights than you win." : gain < cost ? "A loss takes more than a win gives, so you have to win more of these fights than you lose." : "A win gives as much as a loss takes.";
+  const average = chance === null ? 0 : Math.round((chance * (worth.won - worth.quiet) - (1 - chance) * (worth.quiet - worth.lost)) * 100);
+  const yours = average === 0 ? "changes next to nothing on average" : `${average > 0 ? "adds" : "costs"} about ${count(Math.abs(average), "point")} on average`;
+  return {
+    title: `Why does it need ${percent(worth.break_even)}?`,
+    rows: [row("If you win the fight", worth.won, gain), row("If you lose it", worth.lost, -cost)],
+    text: `${uneven} At ${percent(worth.break_even)} the wins and losses cancel out.${chance === null ? "" : ` At your ${percent(chance)} a fight like this ${yours}.`}`,
+  };
+}
+
+/** Where the numbers of `neededBecause` come from. */
+export function neededSource({ worth: [worth] }) {
   if (!worth) return "Too few real matches were in the same position to say what odds were needed.";
-  const gain = Math.round(worth.won * 100) - Math.round(worth.quiet * 100);
-  const cost = Math.round(worth.quiet * 100) - Math.round(worth.lost * 100);
-  return `In real matches like this one, teams went on to win ${percent(worth.quiet)} when the next two minutes had at most 2 kills. After a won fight it was ${percent(worth.won)} (+${gain}) and after a lost one ${percent(worth.lost)} (−${cost}). The risk pays off when the odds are above ${percent(worth.break_even)}. This is about the team: it can be right for them and still cost you a death.`;
+  return `From real matches at about the same time and with about the same odds. Teams won ${percent(worth.quiet)} of them when the next two minutes had at most 2 kills. This is about the team: a fight can be right for them and still cost you a death.`;
 }
 
 /** The second of "a minute later" in the last step. */

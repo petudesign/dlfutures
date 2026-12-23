@@ -9,7 +9,7 @@
 //      &at=<ms>  opens paused at that moment
 import { attachControls } from "./controls.js";
 import { beforeCaption, broadcastCaptions, clockCaption, lastChanceCaption, swingCaption } from "./captions.js";
-import { chanceTick, fightOdds, fightSteps, forkSpan, laterSecond, neededText, oddsText, ownPart, rate, reasons, sides, summary, trackRecord, verdict } from "./fights.js";
+import { chanceTick, fightOdds, fightSteps, forkSpan, laterSecond, neededBecause, neededSource, oddsText, ownPart, rate, reasons, sides, summary, trackRecord, verdict } from "./fights.js";
 import { createMap, diamond } from "./map.js";
 import { showDeaths } from "./deaths.js";
 import { showPartings } from "./partings.js";
@@ -115,6 +115,7 @@ function listFights(stories, plan) {
 /** Under the picture: what the odds of the fight being told, or of the latest one, are based on. */
 function explainOdds(stories, plan, tested) {
   const section = document.querySelector("#why");
+  const needed = document.querySelector("#needed");
   const info = document.querySelector("#info");
   const percent = (share) => `${Math.round(share * 100)}%`;
   let shown = null;
@@ -135,10 +136,17 @@ function explainOdds(stories, plan, tested) {
     section.querySelector("p").textContent = found
       ? "An even fight is 50%. Each thing below, as it was when the fight began, moves your team's odds by this many points."
       : "One side was not there yet when the fight began, so there was nothing to compare.";
-    section.querySelector("ol").replaceChildren(...(found ?? []).map(reasonRow));
-    section.querySelector("div").hidden = !found;
+    section.querySelector(":scope > ol").replaceChildren(...(found ?? []).map(reasonRow));
+    section.querySelector(":scope > div").hidden = !found;
     document.querySelector("#tested").replaceChildren(...trackRecord(fight, tested).map((textContent) => make("p", { textContent })));
-    document.querySelector("#needed").textContent = neededText(fight);
+    const because = neededBecause(fight);
+    needed.hidden = !because;
+    if (because) {
+      needed.querySelector("h3").textContent = because.title;
+      needed.querySelector("ol").replaceChildren(...because.rows.map(reasonRow));
+      needed.querySelector("p").textContent = because.text;
+    }
+    document.querySelector("#source").textContent = neededSource(fight);
   }
 
   section.hidden = false;

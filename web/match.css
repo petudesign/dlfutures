@@ -21,6 +21,9 @@ canvas { display: block; width: 100%; height: auto; cursor: pointer; }
 #why .points { text-align: right; }
 .push { position: relative; height: 8px; background: linear-gradient(var(--soft), var(--soft)) center / 2px 100% no-repeat, var(--night); }
 .push i { position: absolute; inset-block: 0; background: currentColor; }
+#needed { margin-block: 32px; }
+#needed ol { margin-top: 8px; }
+#needed p { max-width: 65ch; }
 #why > div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 24px; }
 #why section p { margin-top: 8px; color: var(--soft); }
 

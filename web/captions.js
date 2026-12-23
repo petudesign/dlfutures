@@ -2,7 +2,7 @@
 // stays on screen when the match is over.
 
 import { clockText as time } from "./timeline.js";
-import { CLOSE_CALL, VERDICTS, verdictOf } from "./verdicts.js";
+import { CLOSE_CALL, VERDICTS, priceText, verdictOf } from "./verdicts.js";
 
 const WORTH_SAYING = 3; // points; less than this is within the noise of the simulation
 
@@ -137,7 +137,7 @@ export function beforeCaption(match, names, news = []) {
       title: "Was it worth it?",
       tone: verdictOf(margin),
       text:
-        `It is worth it above ${percent(stakes.break_even)} odds in the fight. ` +
+        `${priceText(stakes, "their")} ` +
         `${odds ? "Theirs were" : "The usual here is"} ${percent(win)}, ${verdict}.`,
       lines: [
         line(stakes.won, "if they win the fight"),
@@ -255,7 +255,7 @@ export function broadcastCaptions(match, names) {
         ? { title: `What is at stake for ${loserName}`, text: "" }
         : {
             title: `${VERDICTS[verdictOf(margin)]}.`,
-            text: `It is worth it if their odds in the fight are above ${percent(stakes.break_even)}.`,
+            text: priceText(stakes, "their"),
           };
     steps.push({ ...said, tone: margin === null ? undefined : verdictOf(margin), lines: forks.lines });
   }
