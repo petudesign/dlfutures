@@ -106,6 +106,7 @@
 | Pelikorteille oma väri | O | O | Messinki: vaaleampi kuin avainluvut, eikä punainen tai turkoosi, jotka tarkoittavat häviötä ja voittoa |
 | Kolme viimeisintä peliä pelaajasivun alkuun | O | O | Pelin aikajana on tuotteen ydin, mutta ottelulista oli noin kolmanneksen verran alaspäin yli 12 000 pikselin sivulla, eikä sinne eksynyt |
 | GitHubiin nimi Futures, ei vanhaa työnimeä | O | O | Vanhat Rocket League -suunnitelmat siirtyivät `private/`-kansioon. Nimi ei kertonut Deadlockista |
+| Automaattiset testit GitHubiin | O mainitsi alussa, C ehdotti | O | Python- ja sivutestit ajetaan jokaisesta muutoksesta kahdella Python-versiolla |
 | Nimeksi Deadlock Futures | C ehdotti, O huomasi puutteen | O | Peli selviää heti nimestä. Logon vieressä lukee yhä Futures, joten logoa ei tarvinnut muuttaa |
 | Ammattimainen README ja tekninen kuvaus malleista | O | O | Luvut tulevat mittaustiedostoista, ja mukana on myös se, mikä ei toiminut |
 | Pelaajien julkisia nimiä ja tunnuksia ei tarvitse piilottaa | O | O | C oli poistamassa niitä. Samat tiedot näkyvät tilastosivuilla |

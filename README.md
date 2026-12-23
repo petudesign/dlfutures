@@ -1,5 +1,7 @@
 # Deadlock Futures
 
+[![Tests](https://github.com/petudesign/dlfutures/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/petudesign/dlfutures/actions/workflows/tests.yml)
+
 Match analysis for [Deadlock](https://store.steampowered.com/app/1422450/Deadlock/), Valve's 6v6
 MOBA shooter. Deadlock Futures estimates a team's odds at every point of a match and shows players where
 their matches turned, which fights were worth taking, and how their play compares with others of
