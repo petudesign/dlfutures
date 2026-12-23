@@ -45,11 +45,21 @@ and averaged, so the two teams' odds always add up to 100%.
 both teams' objectives, the mid boss and the end of the match. Each draw is conditioned on the
 previous ones. Repeating this to the end of the match gives a distribution of possible futures.
 
-| Method, 400 test matches | Brier score | Log loss |
+| Method, the same 400 test matches | Brier score | Log loss |
 |---|---|---|
 | Match odds | 0.184 | 0.540 |
-| Simulator, 100 runs per moment | 0.191 | 0.559 |
+| Simulator, 100 runs per moment | 0.190 | 0.555 |
 | Kill lead only | 0.211 | 0.612 |
+
+In all 12,665 test matches the match odds score 0.186, and the kill lead alone 0.212.
+
+At the start of a match only the heroes are known. The odds are then usually between 37% and 63%,
+and they held in the test matches: teams given 41% won 41%, and teams given 59% won 60%.
+
+**When a match can end.** The learned chance of a match ending was too high in its first minutes,
+where endings are very rare: 3.4% of simulated matches ended within 10 minutes, against 0.2% of real
+ones. The chance is therefore corrected by how often real matches end at each time, and it is zero
+where none has. The middle 80% of simulated matches now last 25 to 40 minutes, and real ones 25 to 39.
 
 The simulator is slightly less accurate than the direct model. The site therefore shows the direct
 odds, and uses the simulator only for alternative courses of a match.

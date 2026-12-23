@@ -20,6 +20,7 @@ MAX_TICKS = 180  # 90 minutes; longer simulations are reported as undecided.
 UNDECIDED = -1
 SOON_TICKS = 10  # "soon" is the next five minutes
 _CAPS = {"my_kills": 5, "their_kills": 5, "my_objectives": 3, "their_objectives": 3}
+ENDING_SPAN = 5  # ticks that share one correction, see `ending_corrections`
 DRAW_MATCHES = 12_000  # the newest ones; more makes training slower, not better
 _DRAWS = (*_CAPS, "boss", "end")  # boss and end: 0 nobody, 1 me, 2 them
 
@@ -74,6 +75,30 @@ def training_rows(
     return features, np.concatenate(outcomes), np.concatenate(won)
 
 
+def ending_corrections(matches: list[Match], ticks: np.ndarray, said: np.ndarray) -> np.ndarray:
+    """For every tick, how many times as often as `said` real matches ended there.
+
+    The trees give even the first seconds the small chance to end that rare endings have, and
+    a simulation meets it again at every tick. It is 0 where no match has ever ended.
+    `said` holds the learned chances to end at `ticks`.
+    """
+    spans = MAX_TICKS // ENDING_SPAN + 1
+    lengths = np.array([match.ticks for match in matches])
+    ended = np.bincount((lengths - 1) // ENDING_SPAN, minlength=spans)[:spans]
+    first = np.arange(spans) * ENDING_SPAN
+    played = np.array([np.clip(lengths - start, 0, ENDING_SPAN).sum() for start in first])
+    span = ticks.astype(int) // ENDING_SPAN
+    expected = np.bincount(span, said, spans)[:spans] / np.maximum(
+        np.bincount(span, minlength=spans)[:spans], 1
+    )
+    known = (played > 0) & (expected > 0)
+    corrections = np.ones(spans)
+    corrections[known] = (ended[known] / played[known]) / expected[known]
+    # Long matches are too few to correct anything by.
+    corrections[ended.cumsum() > 0.9 * ended.sum()] = 1
+    return np.repeat(corrections, ENDING_SPAN)[: MAX_TICKS + 1]
+
+
 class MatchModel:
     def __init__(self, **options) -> None:
         settings = {"max_iter": 80, "learning_rate": 0.1, "min_samples_leaf": 200} | options
@@ -92,7 +117,13 @@ class MatchModel:
         for i, draw in enumerate(self._draws):
             draw.fit(np.column_stack([features, outcomes[:, :i]]), outcomes[:, i])
         self._winner.fit(features, won)
+        self._correct_endings(matches, features, outcomes)
         return self
+
+    def _correct_endings(self, matches: list[Match], features, outcomes) -> None:
+        seen = np.column_stack([features, outcomes[:, :-1]])
+        said = 1 - self._draws[-1].predict_proba(seen)[:, 0]
+        self._endings = ending_corrections(matches, features[:, 0], said)
 
     def states(self, match: Match) -> State:
         return replay(match, self.heroes)
@@ -111,7 +142,11 @@ class MatchModel:
         them = 1 - me
         seen = state.features(me)
         for draw in self._draws:
-            cumulative = draw.predict_proba(seen).cumsum(axis=1)
+            chances = draw.predict_proba(seen)
+            if draw is self._draws[-1]:
+                chances[:, 1:] *= self._endings[state.tick][:, None]
+                chances[:, 0] = np.maximum(1 - chances[:, 1:].sum(axis=1), 0)
+            cumulative = chances.cumsum(axis=1)
             picked = (rng.random((n, 1)) > cumulative[:, :-1]).sum(axis=1)
             seen = np.column_stack([seen, draw.classes_[picked]])
         my_kills, their_kills, my_objectives, their_objectives, boss, end = (

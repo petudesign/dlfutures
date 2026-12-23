@@ -106,6 +106,9 @@
 | Pelikorteille oma väri | O | O | Messinki: vaaleampi kuin avainluvut, eikä punainen tai turkoosi, jotka tarkoittavat häviötä ja voittoa |
 | Kolme viimeisintä peliä pelaajasivun alkuun | O | O | Pelin aikajana on tuotteen ydin, mutta ottelulista oli noin kolmanneksen verran alaspäin yli 12 000 pikselin sivulla, eikä sinne eksynyt |
 | GitHubiin nimi Futures, ei vanhaa työnimeä | O | O | Vanhat Rocket League -suunnitelmat siirtyivät `private/`-kansioon. Nimi ei kertonut Deadlockista |
+| Sivu kertoo, miksi juuri 40 % riittää | O huomasi | O | Selitys oli jo sivulla, mutta pitkänä tekstinä alhaalla, eikä O löytänyt sitä. Nyt voiton hyöty ja häviön hinta näkyvät laskuna ja taistelun kohdalla |
+| Simuloitu peli ei voi päättyä ennen kuin oikea on voinut | O huomasi | O | Oikea virhe simulaattorissa, jota omat mittaukset eivät olleet nostaneet esiin. Harvinaiset mutta mahdolliset aikaiset loput jäivät |
+| Ohuet viivat selitetään | O kysyi, ovatko ne oikeasti mahdollisia | C | Mikään sivu ei kertonut, että ne ovat simuloituja ja katkoviivat oikeista peleistä |
 | Automaattiset testit GitHubiin | O mainitsi alussa, C ehdotti | O | Python- ja sivutestit ajetaan jokaisesta muutoksesta kahdella Python-versiolla |
 | Nimeksi Deadlock Futures | C ehdotti, O huomasi puutteen | O | Peli selviää heti nimestä. Logon vieressä lukee yhä Futures, joten logoa ei tarvinnut muuttaa |
 | Ammattimainen README ja tekninen kuvaus malleista | O | O | Luvut tulevat mittaustiedostoista, ja mukana on myös se, mikä ei toiminut |

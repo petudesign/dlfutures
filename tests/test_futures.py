@@ -1390,3 +1390,13 @@ def test_a_demo_holds_only_the_players_it_is_for(tmp_path):
     assert listed == [{"account_id": 1}]
     with pytest.raises(SystemExit):
         build(tmp_path, tmp_path / "dist/demo", [3])
+
+
+def test_simulated_matches_do_not_end_before_real_ones_can():
+    matches = made_up_matches(seed=0)  # none is shorter than 300 s
+    model = MatchModel(max_iter=30, min_samples_leaf=20).fit(matches)
+    start = concat([model.states(match).take(np.zeros(5, dtype=np.int64)) for match in matches])
+    ended = model.simulate(start, np.random.default_rng(1)).end_tick - 1
+    assert ended.min() >= min(match.ticks for match in matches) - 1
+    real = np.median([match.ticks - 1 for match in matches])
+    assert abs(np.median(ended) - real) <= 3

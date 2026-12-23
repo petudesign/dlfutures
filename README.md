@@ -41,7 +41,7 @@ squared error of a probability, so lower is better.
 
 | Model | Test data | Brier score | Reference |
 |---|---|---|---|
-| Match odds | 2,223 moments, 400 matches | **0.184** | 0.211, kill lead only |
+| Match odds | 70,381 moments, 12,665 matches | **0.186** | 0.212, kill lead only |
 | Fight odds | 5,644 fights, 1,200 matches | **0.175** | 0.250, always 50% |
 | Death risk | 1,200 matches | **0.0242** | 0.0353, always the average |
 

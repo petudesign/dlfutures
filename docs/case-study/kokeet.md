@@ -202,3 +202,28 @@ varustuksesta samalla hetkellä. Esinelistaan voi siis luottaa.
 
 **Selaimen erikoisuus:** kerroinviivan väri katosi, kun viiva oli käynyt piilossa, koska liukuväriä ei piirretty
 uudelleen. Viiva piirretään nyt paloina ilman liukuväriä.
+
+## Päättyvätkö simuloidut pelit liian aikaisin? Kyllä, ja se näkyi omistajalle
+
+*23.12.2026. Koodi: [early.py](kokeet/early.py), [early2.py](kokeet/early2.py).*
+
+Omistaja kysyi, miksi viivoja päättyy heti pelin alussa: "luovuttaako toinen heti?" Se oli virhe.
+
+| Peli päättyy | Oikeat (12 665 testipeliä) | Simuloidut ennen |
+|---|---|---|
+| alle 5 min | 0 % | 1,6 % |
+| alle 10 min | 0,2 % | 3,4 % |
+| alle 20 min | 1,7 % | 7,2 % |
+
+**Syy:** malli antoi jokaiselle alun puoliminuuttiselle saman 0,19 %:n mahdollisuuden loppua.
+
+| Korjaus | Tulos |
+|---|---|
+| Pidempi opetus | Aikaiset loput katosivat kokonaan, mutta ennuste loppumisesta huononi (log loss 0,094 → 0,132). **Hylättiin** |
+| Loppumisen mahdollisuus korjataan oikeiden pelien mukaan | Lyhimmän kymmenesosan raja 22,2 → 25,2 min, oikeasti 25,3. **Otettiin käyttöön** |
+
+Voittajan ennustamiseen korjaus ei selvästi vaikuttanut: yhdessä 400 pelin otoksessa virhe nousi 0,1967 → 0,1981 ja
+toisessa laski 0,1912 → 0,1898. Suorat voittokertoimet, taistelukertoimet ja kuolemariski eivät käytä simulaattoria.
+
+**Mitä alun 51 % tarkoittaa?** Vain hahmoja. Alun kerroin pitää: 41 % sai voittoja 41 % ja 59 % sai 60 %. Se on silti
+vain hieman kolikkoa parempi (Brier 0,243, kolikko 0,25).
