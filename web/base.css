@@ -1,0 +1,186 @@
+/* The look shared by every page.
+   Space: multiples of 8. Fonts: Federo for titles and big numbers, Barlow for the rest.
+   Sizes: the five below and no others. */
+@font-face { font-family: Federo; src: url(fonts/Federo-400-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/Barlow-400-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/Barlow-600-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/Barlow-400-latin-ext.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C0; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/Barlow-600-latin-ext.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C0; }
+
+:root {
+  color-scheme: dark;
+  --night: #0d1412; --panel: #15201c; --raised: #1e2c27; --edge: #33443d;
+  --bone: #f1e4c8; --soft: #aeb3a0;
+  --good: #4fe0d0; --close: #f2d06b; --bad: #ee6450; /* worth it, close call, bad idea: see verdicts.js */
+  --small: 14px; --body: 16px; --lead: 20px; --title: 32px; --display: 56px;
+  --serif: Federo, Georgia, serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+/* Below a short page the footer goes on to the end of the window. */
+html:has(footer):not(.obs) { background: #12302f; }
+body {
+  margin: 0; background: var(--night); color: var(--bone);
+  font: 400 var(--body) / 24px Barlow, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, .number { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+h1 { font-size: var(--display); line-height: 56px; overflow-wrap: anywhere; }
+h2 { font-size: var(--title); line-height: 40px; }
+h3 { font-size: var(--body); font-weight: 600; }
+p { max-width: 68ch; text-wrap: pretty; }
+b { font-weight: 600; }
+img { display: block; }
+a { color: inherit; text-underline-offset: 4px; }
+small, .soft { color: var(--soft); }
+small { font-size: var(--small); }
+/* Never the only sign of what is good: many cannot tell these two apart. Words say it too. */
+.good { color: var(--good); }
+.close { color: var(--close); }
+.bad { color: var(--bad); }
+/* A verdict also has a sign: up, level or down. */
+.sign-of { display: inline-block; margin-right: 8px; flex: none; width: 0.75em; height: 0.75em; background: currentColor; clip-path: polygon(50% 8%, 100% 92%, 0 92%); }
+.sign-of.close { clip-path: polygon(0 32%, 100% 32%, 100% 68%, 0 68%); }
+.sign-of.bad { clip-path: polygon(0 8%, 100% 8%, 50% 92%); }
+[hidden] { display: none !important; }
+[role="alert"]:empty { display: none; }
+
+/* ---------- Trouble: what is shown instead of a page that cannot be ---------- */
+.trouble { display: grid; grid-template-columns: 1fr auto; gap: 32px 64px; align-items: center; min-height: 60vh; padding-block: 64px; overflow-wrap: anywhere; }
+.trouble h1 { display: block; max-width: 14ch; margin: 0; font-size: var(--display); line-height: 56px; }
+.trouble p { max-width: 44ch; margin-top: 16px; font-size: var(--lead); line-height: 32px; }
+.ways { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+.trouble > img { width: 336px; height: 440px; object-fit: cover; object-position: 50% 0; background: var(--card); clip-path: polygon(40px 0, 100% 0, calc(100% - 40px) 100%, 0 100%); }
+:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+
+.page { max-width: 1248px; margin-inline: auto; padding-inline: 24px; }
+
+.top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding-block: 16px; }
+.brand { display: flex; gap: 0.5em; align-items: center; font-weight: 600; font-size: var(--lead); line-height: 24px; text-decoration: none; }
+.site { display: flex; gap: 32px; }
+.site a { padding-block: 8px; color: var(--soft); font-weight: 600; text-decoration: none; transition: color 150ms ease; }
+/* After the logo, unless there is nothing on the right. */
+.top > .site:not(:last-child) { flex: 1; }
+.mark { width: 1.4em; height: 1.3em; }
+
+/* Three lanes that leave side by side: the longest is what happened, the others could have, in the
+   colors of won and lost. All start at once and run about as fast, so the shortest is there first. */
+.mark path { fill: none; stroke: currentColor; stroke-width: 14; stroke-dasharray: 1; }
+.mark .won { stroke: var(--good); }
+.mark .lost { stroke: var(--bad); }
+@keyframes grow { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: var(--shade, 1); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes enter { from { opacity: 0; translate: 0 var(--rise, 8px); } }
+/* Comes in once, when it is scrolled to: see `reveal` in page.js. */
+.waiting { opacity: 0; }
+.arrived { animation: enter 600ms var(--wait, 0ms) var(--ease-out) backwards; }
+/* From page to page the old one fades into the new one, and the logo stays where it is. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .top .brand { view-transition-name: brand; }
+}
+
+/* One of the game's icons, in the color of the text around it. Without the file nothing shows. */
+.icon { display: inline-block; flex: none; width: 20px; height: 20px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+
+.find { position: relative; display: flex; gap: 8px; }
+.find .icon { position: absolute; top: calc(50% - 10px); left: 12px; color: var(--soft); pointer-events: none; }
+.find input:not([type="range"]) { padding-left: 40px; }
+.find input { flex: 1; min-width: 0; width: 256px; }
+input:not([type="range"]), button, .button {
+  min-height: 40px; padding: 8px 16px; border: 0; border-radius: 2px;
+  background: var(--raised); color: inherit; font: inherit;
+}
+input::placeholder { color: var(--soft); opacity: 1; }
+button, .button { cursor: pointer; text-decoration: none; font-weight: 600; transition: transform 160ms var(--ease-out), background-color 150ms ease; }
+button:active, .button:active { transform: scale(0.97); }
+.primary { background: var(--bone); color: var(--night); }
+[aria-pressed="true"]:not(.hero) { background: var(--bone); color: var(--night); }
+
+.scroll, #heroes, #stage { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+/* Something to open. The arrow turns over, and the text opens below it: short, as the height is laid out
+   again on every frame. A second click turns it back from where it is. Older browsers open it at once. */
+summary { display: flex; gap: 12px; align-items: center; width: fit-content; padding: 8px 0; color: var(--bone); cursor: pointer; font-weight: 600; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: ""; flex: none; width: 14px; height: 14px; background: var(--soft);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 4l6 6 6-6' fill='none' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+details[open] > summary::after { rotate: 180deg; background: var(--bone); }
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  summary::after { transition: rotate 200ms var(--ease-out), background-color 200ms ease; }
+  details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 200ms var(--ease-out), opacity 200ms var(--ease-out), content-visibility 200ms allow-discrete; }
+  details[open]::details-content { height: auto; opacity: 1; }
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 16px 16px 16px 0; border-top: 1px solid var(--edge); text-align: left; font-weight: 400; }
+thead th { padding-top: 0; border: 0; color: var(--soft); font-size: var(--small); }
+tbody th { font-weight: 600; }
+td:last-child, th:last-child { padding-right: 0; }
+
+/* A chance of winning through one match. */
+.line { display: block; width: 100%; overflow: visible; }
+.line polyline { fill: none; stroke: var(--bone); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.line line { stroke: var(--edge); vector-effect: non-scaling-stroke; }
+.line rect { opacity: 0.32; }
+.line rect.good { fill: var(--good); }
+.line rect.bad { fill: var(--bad); }
+
+/* The city closes every page: its roofs rise out of the footer. The same roofs are there in two sizes,
+   so that the row does not look repeated. */
+footer { --street: #12302f; position: relative; margin-top: 264px; background: var(--street); }
+footer::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 176px; background: var(--street); --roofs: url(../data/processed/scenes/skyline.webp); mask: var(--roofs) 30% bottom / auto 100% repeat-x, var(--roofs) 75% bottom / auto 66% repeat-x; pointer-events: none; }
+footer .page { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; padding-block: 48px 40px; }
+footer .brand { justify-self: start; font-size: var(--title); line-height: 40px; }
+footer p { grid-row: 2; max-width: 36ch; font-size: var(--lead); line-height: 32px; }
+footer .site { grid-row: 1; grid-column: 2; }
+footer small, footer .up { grid-row: 3; margin-top: 24px; }
+footer small { color: var(--soft); }
+footer .up { grid-column: 2; justify-self: end; }
+
+@media (hover: hover) and (pointer: fine) {
+  /* Only here: a movement of its own at rest would start again each time the pointer leaves. */
+  .brand:hover .mark path { animation: grow var(--ms) var(--ease-out); }
+  .site a:hover { color: var(--bone); }
+  summary:hover::after { background: var(--bone); }
+  button:hover, .button:hover { background: var(--edge); }
+  .primary:hover, [aria-pressed="true"]:not(.hero):hover { background: #fff6e0; }
+}
+@media (max-width: 720px) {
+  :root { --display: 40px; }
+  h1 { line-height: 40px; }
+  .page { padding-inline: 16px; }
+  .find, .find input { width: 100%; }
+  .top .find { flex-basis: 100%; }
+  .trouble { grid-template-columns: 1fr; min-height: 0; padding-block: 32px; }
+  .trouble h1 { font-size: var(--title); line-height: 40px; }
+  .trouble > img { width: 224px; height: 288px; }
+  footer { margin-top: 200px; }
+  footer::before { height: 120px; }
+  footer .page { grid-template-columns: 1fr; }
+  footer .page > * { grid-area: auto; }
+  footer .site { gap: 16px; }
+  footer .up { justify-self: start; margin-top: 0; }
+  .top > .site { flex: 1 0 100%; gap: 16px; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition-property: background-color, color, opacity !important; }
+}
+
+/* ---------- Two ways to look at one match ---------- */
+#title { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; margin: 0 0 16px; }
+#modes { display: flex; gap: 8px; }
+#modes a { padding: 8px 16px; background: var(--panel); color: var(--soft); font-weight: 600; text-decoration: none; }
+#modes a[aria-current] { background: var(--bone); color: var(--night); }
+
+/* ---------- While a page loads: empty shapes where its parts are going to be ---------- */
+[aria-busy] { --blank: var(--panel); min-height: 100vh; animation: loading 1600ms ease-in-out infinite; }
+[aria-busy] h1:empty { display: block; width: min(320px, 80%); height: 40px; background: var(--blank); }
+@keyframes loading { 50% { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { [aria-busy] { animation: none; } }

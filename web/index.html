@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Study your Deadlock matches: see where they turned, which fights were worth the risk, and learn from your mistakes." />
+  <title>Deadlock Futures · Match analysis</title>
+  <link rel="icon" href="logo.svg" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="frames.css" />
+  <script>
+    // Links to a match from before it had a page of its own.
+    if (new URLSearchParams(location.search).has("match")) location.replace(`match.html${location.search}`);
+  </script>
+  <header class="page top">
+    <a class="brand" href="./">Futures</a>
+    <nav class="site" aria-label="Site">
+      <a href="#ready">Players</a>
+      <a href="#shows">Tournaments</a>
+      <a href="#trust">Accuracy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page opening">
+      <div>
+        <h1 aria-label="Was that fight worth it?">
+          <span class="ask" aria-hidden="true">Was that fight</span>
+          <span class="sign" aria-hidden="true"><span class="reel"><span><i class="close long">a close call?</i><i class="bad long">a bad idea?</i><i class="good">worth it?</i></span></span><b>worth it?</b></span>
+        </h1>
+        <p class="lead">Study your Deadlock matches. See where they turned, what your odds were in each team fight, and learn from your mistakes.</p>
+        <form class="find">
+          <i class="icon" style="--icon: url(../data/processed/icons/search.svg)"></i>
+          <input name="player" aria-label="Player" placeholder="Name, id or profile link" autocomplete="off" required />
+          <button class="primary">Open</button>
+        </form>
+        <p id="counts"></p>
+      </div>
+      <div id="fork"></div>
+    </section>
+    <section id="verdicts">
+      <div class="page">
+        <h2>Three verdicts on a fight</h2>
+        <p>It looks at the odds as the fight began, not at who won.</p>
+      </div>
+      <div class="ride">
+        <svg viewBox="0 0 2400 260" aria-hidden="true">
+          <path d="M0 12Q1200 152 2400 232" />
+          <path d="M0 0Q1200 140 2400 220" />
+          <g><path d="M800 87V151" /><path d="M1200 125V189" /><path d="M1600 160V224" /></g>
+        </svg>
+        <i class="rider" aria-hidden="true"></i>
+        <ul class="page"></ul>
+      </div>
+    </section>
+    <section class="page" id="ready" hidden>
+      <h2>Players</h2>
+      <ul></ul>
+    </section>
+    <section id="shows" hidden>
+      <div class="page">
+        <h2>From Deadlock Night Shift</h2>
+        <ul></ul>
+      </div>
+    </section>
+    <section id="trust" hidden><div class="page">
+      <div>
+      <h2>Do the odds hold?</h2>
+      <p>We gave odds to fights the model had never seen, then looked at who won.</p>
+      <p class="note"></p>
+      </div>
+      <div id="solomon"><img src="../data/processed/scenes/solomon.webp" alt="" width="280" height="380" loading="lazy" /></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Odds we gave</th><th>Won in public matches</th><th>Won in tournaments</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div></section>
+    <section class="page" id="faq">
+      <h2>FAQ</h2>
+      <div>
+        <details>
+          <summary>What do I learn from this?</summary>
+          <p>Where your matches turned, which team fights were worth it, and in which deaths the danger grew early enough to react. You are compared with players of your rank on the same heroes.</p>
+        </details>
+        <details>
+          <summary>Where do the odds come from?</summary>
+          <p>For a fight: players near and on the way, their health and items, revives from the mid boss, and how the match stands. For a match: kills, objectives, the mid boss, the heroes and the time. A model learned from thousands of matches how often such a side wins.</p>
+        </details>
+        <details>
+          <summary>Which matches are measured?</summary>
+          <p id="sources"></p>
+        </details>
+        <details>
+          <summary>Was a lost fight my fault?</summary>
+          <p>The odds cannot tell. They are for the whole team, as the fight began. Good odds are sometimes lost, and a bad fight can be worth taking to save something bigger.</p>
+        </details>
+        <details>
+          <summary>What do the odds not know?</summary>
+          <p>Which abilities were ready, what each player saw or heard, and what the team had agreed on. They know every enemy's place, also when you could not.</p>
+        </details>
+        <details>
+          <summary>How do I get my own page?</summary>
+          <p>Pages are made one by one for now. Only matches that are already public can be used.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="page">
+      <a class="brand" href="./">Futures</a>
+      <p>See what could have happened, and play the next one better.</p>
+      <nav class="site" aria-label="Footer">
+        <a href="./#ready">Players</a>
+        <a href="./#shows">Tournaments</a>
+        <a href="./#trust">Accuracy</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
+      <small>Match data from <a href="https://deadlock-api.com">deadlock-api.com</a>. Deadlock and its art belong to Valve. Deadlock Futures is not affiliated with Valve.</small>
+      <a class="up" href="#">Back to top</a>
+    </div>
+  </footer>
+  <script type="module" src="brand.js"></script>
+  <script type="module" src="home.js"></script>
+</html>

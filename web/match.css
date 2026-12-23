@@ -1,0 +1,109 @@
+.page { max-width: 1536px; }
+#title { margin: 8px 0 32px; }
+h1 .nameplate { width: 128px; height: 56px; mask-position: center; }
+h1 { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; font-size: var(--title); line-height: 40px; }
+#stage > div { position: relative; min-width: 880px; }
+canvas { display: block; width: 100%; height: auto; cursor: pointer; }
+#controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 24px; }
+#controls .primary { min-width: 88px; }
+#controls input { flex: 1 1 200px; height: 40px; margin: 0 8px; accent-color: var(--bone); }
+#stops { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+#stops:empty { display: none; }
+
+/* Small in the picture, but with room around it for a finger. */
+#info { position: absolute; width: 20px; min-height: 0; height: 20px; padding: 0; border-radius: 50%; background: var(--bone); color: var(--night); font: 600 var(--small) / 20px Barlow, system-ui, sans-serif; translate: -100% -50%; }
+#info::after { content: ""; position: absolute; inset: -10px; }
+
+#why { margin-top: 64px; padding: 24px; background: var(--panel); }
+#why > p { margin: 8px 0 16px; color: var(--soft); }
+#why ol { max-width: 960px; }
+#why li { display: grid; grid-template-columns: 4fr 5fr 8fr 40px; gap: 24px; align-items: center; padding: 8px 0; }
+#why .points { text-align: right; }
+.push { position: relative; height: 8px; background: linear-gradient(var(--soft), var(--soft)) center / 2px 100% no-repeat, var(--night); }
+.push i { position: absolute; inset-block: 0; background: currentColor; }
+#why > div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 24px; }
+#why section p { margin-top: 8px; color: var(--soft); }
+
+#own { margin-top: 96px; }
+#own p { margin: 8px 0 24px; color: var(--soft); }
+#fights { display: grid; gap: 16px; }
+#fights button { display: grid; grid-template-columns: 56px 3fr 3fr 3fr 3fr 3fr; gap: 24px; width: 100%; padding: 24px; background: var(--panel); font-weight: 400; text-align: left; }
+#fights button:active { transform: scale(0.995); }
+#fights span:nth-child(2) { font-weight: 600; }
+#fights [aria-current="true"] button { background: var(--edge); }
+#fights .elsewhere span { color: var(--soft); }
+
+:is(#own-deaths, #own-partings) { margin-top: 96px; scroll-margin-top: 24px; }
+:is(#own-deaths, #own-partings) > p { margin: 8px 0 24px; color: var(--soft); }
+:is(#own-deaths, #own-partings) > div { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; align-items: start; }
+:is(#own-deaths, #own-partings) figure { position: sticky; top: 24px; max-width: 530px; margin: 0; }
+:is(#own-deaths, #own-partings) canvas { cursor: default; }
+#seen-note { margin: 8px 0 0; color: var(--soft); font-size: 14px; }
+:is(#own-deaths, #own-partings) figcaption { display: flex; gap: 16px; align-items: center; justify-content: space-between; margin-top: 8px; }
+#risk { position: relative; margin-top: 16px; }
+.risk { display: block; width: 100%; overflow: visible; }
+.risk line { stroke: var(--edge); }
+.risk .alarm { stroke: var(--soft); stroke-dasharray: 6 6; }
+.risk .died { stroke: var(--bad); stroke-width: 2; }
+.risk .cursor { stroke: var(--bone); stroke-width: 2; }
+.risk polyline { fill: none; stroke: var(--bone); stroke-width: 3; stroke-linejoin: round; }
+.risk .rose { fill: var(--bone); stroke: var(--night); stroke-width: 2; }
+.risk text { fill: var(--soft); font-size: 14px; }
+/* The slider lies over the curve and is not seen: the curve's own cursor shows where it is. */
+#risk input { position: absolute; left: 9.06%; width: 88.68%; top: 0; height: 100%; margin: 0; appearance: none; background: none; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+#risk input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+#risk input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+#risk:has(:focus-visible) { outline: 2px solid var(--good); outline-offset: 2px; }
+#risk-words { margin-top: 8px; min-height: 72px; }
+#risk-words h3 { margin: 0; font-size: var(--lead); }
+#risk-words p { margin: 0; }
+:is(#own-deaths, #own-partings) > p:last-child { margin: 24px 0 0; }
+
+:is(#own-deaths, #own-partings) ol { display: grid; gap: 16px; }
+:is(#own-deaths, #own-partings) li button { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; width: 100%; padding: 16px; background: var(--panel); font-weight: 400; text-align: left; }
+:is(#own-deaths, #own-partings) li button:active { transform: scale(0.995); }
+:is(#own-deaths, #own-partings) li button > :nth-child(n + 3) { grid-column: 2; }
+:is(#own-deaths, #own-partings) li button > :nth-child(3) { color: var(--soft); }
+:is(#own-deaths, #own-partings) [aria-current="true"] button { background: var(--edge); }
+
+#things { margin-top: 96px; }
+#bought { margin-top: 48px; }
+details { margin-top: 16px; color: var(--soft); }
+#things ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 344px), 1fr)); gap: 8px; margin-top: 24px; }
+#things li { display: grid; grid-template-columns: 80px 1fr; gap: 16px; align-items: start; padding: 16px; background: var(--panel); }
+#things img { width: 80px; height: 80px; object-fit: contain; background: var(--edge); }
+#things h3 { margin: 0; font-size: inherit; }
+#things p { margin: 0; color: var(--soft); }
+#bought > p { margin-top: 8px; }
+#things small { display: block; margin-top: 8px; }
+
+/* For broadcast: the picture and nothing else. */
+.obs header, .obs #title, .obs footer { display: none; }
+.obs .page { max-width: none; padding: 0; }
+
+@media (hover: hover) and (pointer: fine) { :is(#fights, :is(#own-deaths, #own-partings) ol) button:hover { background: var(--raised); } }
+@media (max-width: 960px) {
+  #why li { grid-template-columns: 1fr auto; gap: 0 16px; }
+  #why li .push { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+  #why li span { grid-row: 2; color: var(--soft); }
+  #why > div, :is(#own-deaths, #own-partings) > div { grid-template-columns: 1fr; }
+  :is(#own-deaths, #own-partings) figure { position: static; }
+  #fights button { grid-template-columns: 56px 1fr; gap: 0 16px; }
+  #fights span:nth-child(n + 3) { grid-column: 2; }
+}
+/* The picture shrinks with the screen, so its words have to grow. */
+@media (max-width: 480px) { .risk text { font-size: 20px; } }
+
+/* Comes in once the match is loaded, fast and as one. */
+main:not([aria-busy]) > * { animation: enter 300ms var(--ease-out) backwards; }
+
+/* While it loads: both line-ups, the line and the map, where they are going to be. */
+[aria-busy] #stage canvas { aspect-ratio: 1920 / 832; background:
+  radial-gradient(circle closest-side, var(--blank) 99%, transparent) 97% 3% / 27% 62% no-repeat,
+  linear-gradient(var(--blank) 0 0) 0 2% / 69% 8% no-repeat,
+  linear-gradient(var(--blank) 0 0) 0 30% / 69% 4px no-repeat,
+  linear-gradient(var(--blank) 0 0) 0 60% / 69% 8% no-repeat,
+  linear-gradient(var(--blank) 0 0) 0 90% / 40% 12% no-repeat; }
+[aria-busy] #info { display: none; }
+[aria-busy] #title { min-height: 40px; }
+.obs [aria-busy] { visibility: hidden; }

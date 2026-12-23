@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Match · Deadlock Futures</title>
+  <link rel="icon" href="logo.svg" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="match.css" />
+  <link rel="stylesheet" href="frames.css" />
+  <header class="page top">
+    <a class="brand" href="./">Futures</a>
+    <nav class="site" aria-label="Site">
+      <a href="./#ready">Players</a>
+      <a href="./#shows">Tournaments</a>
+      <a href="./#trust">Accuracy</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <a id="back" hidden>All matches of this player</a>
+  </header>
+  <div class="page" role="alert"></div>
+  <main class="page" aria-busy="true">
+    <div id="title">
+      <h1></h1>
+      <nav id="modes" aria-label="Ways to look at this match" hidden>
+        <a>Watch the match</a>
+        <a aria-current="page">Odds explained</a>
+      </nav>
+    </div>
+    <div id="stage"><div>
+      <canvas role="img" aria-label="Simulated ways the match could have gone"></canvas>
+      <button id="info" aria-label="Why these odds?" title="Why these odds?" hidden>i</button>
+    </div></div>
+    <div id="controls" hidden>
+      <button class="primary">Pause</button>
+      <button aria-pressed="false">2×</button>
+      <input type="range" min="0" step="any" aria-label="Position in the match" />
+      <output></output>
+      <div id="stops"></div>
+    </div>
+    <section id="why" hidden>
+      <h2></h2>
+      <p></p>
+      <ol></ol>
+      <div>
+        <section><h3>Can the odds be trusted?</h3><div id="tested"></div><p>They do not know which abilities were ready, how many revives were left, what was at stake, or what the players saw.</p></section>
+        <section><h3>What odds were needed?</h3><p id="needed"></p></section>
+      </div>
+    </section>
+    <section id="own" hidden>
+      <h2>Team fights</h2>
+      <p></p>
+      <ol id="fights"></ol>
+    </section>
+    <section id="own-deaths" hidden>
+      <h2>Your deaths</h2>
+      <p></p>
+      <div>
+        <figure>
+          <canvas role="img"></canvas>
+          <figcaption><output></output><button type="button">Play again</button></figcaption>
+          <p id="seen-note"></p>
+          <div id="risk">
+            <div></div>
+            <input type="range" step="0.1" aria-label="Moment before the death" />
+          </div>
+          <div id="risk-words" aria-live="polite"></div>
+        </figure>
+        <ol></ol>
+      </div>
+      <p>The risk knows every enemy, also those not on your map. The map is your team's: it does not tell what you noticed or heard. A risk is not a mistake. <span id="risk-trust"></span></p>
+    </section>
+    <section id="own-partings" hidden>
+      <h2>Parting from a teammate</h2>
+      <p>Together on the enemy side, and 8 seconds later alone.</p>
+      <div>
+        <figure>
+          <canvas role="img"></canvas>
+          <figcaption><output></output><button type="button">Play again</button></figcaption>
+        </figure>
+        <ol></ol>
+      </div>
+      <p>There can be a good reason to part.</p>
+    </section>
+    <section id="things" hidden>
+      <h2>What the pictures mean</h2>
+      <ul id="objectives"></ul>
+      <div id="bought">
+        <h2>Big items in this match</h2>
+        <p>The most expensive in the shop, 6,400 souls each.</p>
+        <ul id="items"></ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="page">
+      <a class="brand" href="./">Futures</a>
+      <p>See what could have happened, and play the next one better.</p>
+      <nav class="site" aria-label="Footer">
+        <a href="./#ready">Players</a>
+        <a href="./#shows">Tournaments</a>
+        <a href="./#trust">Accuracy</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
+      <small>Match data from <a href="https://deadlock-api.com">deadlock-api.com</a>. Deadlock and its art belong to Valve. Deadlock Futures is not affiliated with Valve.</small>
+      <a class="up" href="#">Back to top</a>
+    </div>
+  </footer>
+  <script type="module" src="brand.js"></script>
+  <script type="module" src="draw.js"></script>
+</html>

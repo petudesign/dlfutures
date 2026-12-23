@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Drawn for a tab: whole pixels at 16, and wider gaps than the mark in brand.js. The red is calmer,
+       since a block this small glares next to the thin lanes. -->
+  <rect width="32" height="32" rx="6" fill="#0d1412" />
+  <g fill="none" stroke-width="4">
+    <path d="M6 28V20A14 14 0 0 1 20 6H28" stroke="#f1e4c8" />
+    <path d="M14 28V20A6 6 0 0 1 20 14H26" stroke="#4fe0d0" />
+    <path d="M22 28V22" stroke="#b8544a" />
+  </g>
+</svg>

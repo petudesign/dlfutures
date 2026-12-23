@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found · Deadlock Futures</title>
+  <base href="/web/" />
+  <link rel="icon" href="logo.svg" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="frames.css" />
+  <header class="page top">
+    <a class="brand" href="./">Futures</a>
+    <nav class="site" aria-label="Site">
+      <a href="./#ready">Players</a>
+      <a href="./#shows">Tournaments</a>
+      <a href="./#trust">Accuracy</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <form class="find">
+      <i class="icon" style="--icon: url(../data/processed/icons/search.svg)"></i>
+      <input name="player" aria-label="Player" placeholder="Name, id or profile link" autocomplete="off" required />
+      <button>Open</button>
+    </form>
+  </header>
+  <main class="page">
+    <section class="trouble">
+      <div>
+        <h1>There is no future here</h1>
+        <p>This page does not exist, or it has moved.</p>
+        <div class="ways"><a class="button primary" href="./">Go to the front page</a><a class="button" href="./#ready">See ready players</a></div>
+      </div>
+      <img src="../data/processed/scenes/solomon-loses.webp" alt="" width="280" height="380" />
+    </section>
+  </main>
+  <footer>
+    <div class="page">
+      <a class="brand" href="./">Futures</a>
+      <p>See what could have happened, and play the next one better.</p>
+      <nav class="site" aria-label="Footer">
+        <a href="./#ready">Players</a>
+        <a href="./#shows">Tournaments</a>
+        <a href="./#trust">Accuracy</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
+      <small>Match data from <a href="https://deadlock-api.com">deadlock-api.com</a>. Deadlock and its art belong to Valve. Deadlock Futures is not affiliated with Valve.</small>
+    </div>
+  </footer>
+  <script type="module" src="brand.js"></script>
+  <script type="module">
+    import { attachSearch } from "./page.js";
+    attachSearch();
+  </script>
+</html>

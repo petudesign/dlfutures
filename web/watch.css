@@ -1,0 +1,128 @@
+.page { max-width: 1536px; }
+h1 { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; font-size: var(--title); line-height: 40px; }
+h1 .nameplate { width: 128px; height: 48px; mask-position: center; }
+
+/* The map is as large as the window lets it be, so that everything is seen without scrolling. */
+#watch { --map: clamp(320px, 100vh - 368px, 760px); display: grid; grid-template-columns: 1fr var(--map) 1fr; gap: 16px 32px; }
+#field { position: relative; }
+canvas { display: block; width: 100%; aspect-ratio: 1; }
+#field output { position: absolute; top: 0; right: 0; font: 400 var(--lead) / 24px var(--serif); }
+#now { min-height: 24px; margin-top: 8px; max-width: none; text-align: center; }
+
+.side { display: grid; grid-template-rows: auto auto 1fr; gap: 16px; align-content: start; min-width: 0; --team: #6ba6dc; }
+#field + .side { --team: #e2a545; }
+.head h2 { font: 600 var(--body) / 24px Barlow, system-ui, sans-serif; color: var(--team); }
+.head p { color: var(--soft); }
+.head .number { margin-right: 8px; color: var(--team); font-size: var(--display); line-height: 56px; }
+.lineup-list { display: grid; gap: 4px; }
+html:root .lineup-list button { display: grid; grid-template-columns: 40px 1fr auto 80px; gap: 0 12px; align-items: center; width: 100%; height: 56px; padding: 4px 16px 4px 8px; line-height: 20px; font-weight: 400; text-align: left; }
+.lineup-list button > img { grid-row: 1 / 3; width: 40px; height: 40px; }
+/* Twelve is the most that anyone can carry, and they fit in one row. */
+.worn { display: flex; grid-column: 2 / -1; gap: 2px; height: 24px; }
+.worn img { flex: 0 1 24px; min-width: 0; height: auto; max-height: 24px; object-fit: contain; align-self: center; }
+.worn .new { animation: bought 400ms var(--ease-out); }
+@keyframes bought { from { opacity: 0; scale: 1.6; } }
+.lineup-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lineup-list small { text-align: right; }
+.lineup-list .dead > :is(img, span, b, .worn) { opacity: 0.4; }
+.lineup-list .dead > img { filter: grayscale(1); }
+html:root .lineup-list [aria-pressed="true"] { --face: var(--edge); }
+.events { display: grid; gap: 8px; align-content: start; min-height: 72px; }
+.events li { display: grid; grid-template-columns: 32px 1fr auto; gap: 16px; align-items: center; min-height: 32px; padding: 0 16px 0 8px; }
+.events li:first-child { animation: arrive 200ms var(--ease-out); }
+.events li:not(:first-child) { color: var(--soft); }
+.events img { width: 32px; height: 32px; object-fit: contain; }
+.events span { grid-column: 2; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-8px); } }
+
+#line { position: relative; grid-column: 1 / -1; margin-inline: 12px; }
+#curve { position: relative; height: 56px; }
+#curve svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#curve .all polyline { stroke: var(--edge); }
+#curve polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#curve line { stroke: var(--edge); vector-effect: non-scaling-stroke; }
+#curve .passed polyline { stroke-width: 5; stroke-linecap: round; }
+#curve > i { position: absolute; inset-block: -8px; width: 2px; margin-left: -1px; background: var(--bone); }
+/* The slider lies over the line and is not seen: the cursor shows where it is. */
+#line input { position: absolute; top: -8px; left: 0; width: 100%; height: 72px; margin: 0; opacity: 0; cursor: ew-resize; }
+#line:has(input:focus-visible) #curve { outline: 2px solid var(--good); outline-offset: 12px; }
+#marks { position: relative; height: 32px; margin-top: 8px; }
+html:root #marks button { --face: transparent !important; --line: transparent !important; position: absolute; display: grid; place-items: center; width: 32px; height: 32px; min-height: 0; padding: 0; margin-left: -16px; background: none; }
+#marks .sign-of { width: 14px; height: 14px; margin: 0; }
+#marks .plain { width: 10px; height: 10px; border: 2px solid var(--soft); rotate: 45deg; }
+#marks button[aria-current="true"] i { scale: 1.5; }
+.died { position: absolute; top: -70px; width: 10px; height: 10px; margin-left: -5px; background: linear-gradient(45deg, transparent 40%, var(--bad) 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, var(--bad) 40% 60%, transparent 60%); pointer-events: none; }
+
+#controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#play { min-width: 88px; }
+#speeds { display: flex; gap: 8px; margin-inline: 8px; }
+#how { max-width: none; margin-top: 24px; }
+
+#add-clip { margin-left: auto; }
+#clip-trouble { flex-basis: 100%; }
+#clip-trouble:empty { display: none; }
+
+/* ---------- With a clip: the video is the big picture, and the map stands beside it ---------- */
+#clip, #tie { display: none; min-width: 0; }
+#clip video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: max(240px, 100vh - 456px); background: #000; }
+#tied-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+#tied { flex: 1 1 240px; }
+#tie h2 { font-size: var(--lead); line-height: 24px; }
+#tie > p { margin: 8px 0 16px; color: var(--soft); }
+#moments { display: grid; gap: 4px; max-height: 296px; overflow-y: auto; }
+html:root #moments button { display: grid; grid-template-columns: 32px 1fr auto; gap: 16px; align-items: center; width: 100%; padding: 4px 16px 4px 8px; font-weight: 400; text-align: left; }
+#moments img { width: 32px; height: 32px; }
+#typed { margin: 16px 0; }
+#typed div { display: flex; gap: 8px; margin-top: 8px; }
+#typed input { width: 104px; }
+
+#watch:is([data-clip="syncing"], [data-clip="synced"]) {
+  grid-template-columns: repeat(12, 1fr);
+  #clip { display: block; order: 2; grid-column: span 8; }
+  #tie { order: 2; grid-column: span 4; }
+  .side { display: contents; }
+  .side > * { grid-column: span 6; min-width: 0; }
+  .head { display: flex; gap: 16px; align-items: center; order: 1; }
+  .head .number { font-size: var(--title); line-height: 40px; }
+  #field { order: 2; grid-column: span 4; }
+  #line { order: 3; }
+  #controls { order: 4; }
+  .lineup-list { order: 5; }
+  .events { order: 6; }
+}
+#watch[data-clip="syncing"] { #tie { display: block; } #tied-row, .side > *, #field, #line, #controls { display: none; } }
+
+@media (max-width: 1100px) {
+  #watch { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .side { display: contents; }
+  #watch > * > *, #field, #line, #controls { min-width: 0; }
+  #field { order: 1; grid-column: 1 / -1; width: min(100%, 100vh - 320px, 760px); min-width: min(100%, 320px); margin-inline: auto; }
+  #line { order: 2; }
+  #controls { order: 3; }
+  .lineup-list { order: 4; }
+  .events { order: 5; }
+}
+@media (max-width: 720px) {
+  html:root .lineup-list button { grid-template-columns: 32px 1fr; gap: 0 8px; align-content: start; height: 104px; padding: 8px; }
+  .lineup-list button > img { width: 32px; height: 32px; }
+  .worn { flex-wrap: wrap; grid-column: 1 / -1; height: 44px; margin-top: 4px; }
+  .worn img { flex: none; width: 20px; height: 20px; }
+  .lineup-list span { display: none; }
+  .lineup-list small { grid-column: 2; text-align: left; }
+  .events li { grid-template-columns: 32px 1fr; gap: 0 8px; padding: 0; font-size: var(--small); line-height: 20px; }
+  .events small { grid-column: 2; }
+  .head .number { font-size: var(--title); line-height: 40px; }
+  #watch:is([data-clip="syncing"], [data-clip="synced"]) { #clip, #tie, #field { grid-column: 1 / -1; } }
+  #add-clip { margin-left: 0; }
+  /* Too close to each other for fingers: the buttons below go from fight to fight. */
+  #marks button { pointer-events: none; }
+}
+
+/* While it loads: the map, six rows on each side and the line. */
+[aria-busy] :is(#field output, #now, #curve > *, #how, .head p) { visibility: hidden; }
+[aria-busy] canvas { border-radius: 50%; background: var(--blank); }
+[aria-busy] .lineup-list { height: 356px; background: repeating-linear-gradient(var(--blank) 0 56px, transparent 0 60px); }
+[aria-busy] #curve { background: linear-gradient(var(--blank) 0 0) center / 100% 4px no-repeat; }
+[aria-busy] #controls { opacity: 0.4; pointer-events: none; }
+main:not([aria-busy]) #watch { animation: enter 300ms var(--ease-out) backwards; }
+@media (max-width: 720px) { [aria-busy] .lineup-list { height: 644px; background: repeating-linear-gradient(var(--blank) 0 104px, transparent 0 108px); } }

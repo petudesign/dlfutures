@@ -1,0 +1,186 @@
+/* One thing at a time: the question, what to do, and one picture. The question is larger than any
+   other text on the site, and only here. */
+main { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.opening { display: grid; grid-template-columns: 1fr 600px; align-items: center; min-height: 680px; }
+.opening > div:first-child { position: relative; z-index: 1; }
+.opening h1 { font-size: var(--title); line-height: 40px; }
+.ask { display: block; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+/* A neon sign on a reel, like in a slot machine: the reel rolls past two other questions once, resting at each
+   so that it can be read, and stops at ours as the thick line lands. Only ours is neon: on the reel it is
+   an unlit tube. The lit one lies over it, outside the reel, whose edges would cut its glow. */
+.sign { --row: 1.04em; --tube: 0.02em; position: relative; display: block; margin: -0.03em 0 24px -0.03em; font-size: clamp(80px, 12.5vw, 168px); line-height: var(--row); }
+.reel { display: block; height: var(--row); overflow: hidden; mask: linear-gradient(transparent, black 6%, black 94%, transparent); }
+.reel .good { color: transparent; -webkit-text-stroke: var(--tube) color-mix(in srgb, var(--good) 45%, var(--night)); }
+.sign b {
+  position: absolute; top: 0; left: 0; font-weight: 400; white-space: nowrap;
+  color: rgb(79 224 208 / 0.14); -webkit-text-stroke: var(--tube) #d9fffa;
+  text-shadow: 0 0 0.03em var(--good), 0 0 0.09em var(--good), 0 0 0.3em rgb(79 224 208 / 0.55), 0 0 0.7em rgb(79 224 208 / 0.3);
+  animation: light 1100ms 3150ms linear backwards;
+}
+/* It catches on the third try. No more flashes than that: many in a second can be harmful. */
+@keyframes light {
+  0%, 5% { opacity: 0; }
+  6%, 12% { opacity: 0.7; }
+  13%, 34% { opacity: 0; }
+  35%, 44% { opacity: 0.85; }
+  45%, 72% { opacity: 0.12; }
+  76%, 100% { opacity: 1; }
+}
+.reel > span { display: block; translate: 0 calc(-2 * var(--row)); animation: roll 2800ms 500ms cubic-bezier(0.77, 0, 0.175, 1) backwards; }
+.reel i { display: block; height: var(--row); font-style: normal; white-space: nowrap; }
+.reel .long { height: calc(var(--row) / 0.8); font-size: 0.8em; line-height: calc(var(--row) / 0.8); }
+@keyframes roll {
+  0%, 16% { translate: 0 0; }
+  36%, 56% { translate: 0 calc(-1 * var(--row)); }
+  86% { translate: 0 calc(-2.05 * var(--row)); }
+}
+/* The question leads, and the rest follows while it still moves: less far, and closer and closer. */
+.ask, .sign { --rise: 24px; animation: enter 600ms var(--ease-out) backwards; }
+.lead { --rise: 12px; animation: enter 500ms 120ms var(--ease-out) backwards; }
+.opening .find { animation: enter 500ms 200ms var(--ease-out) backwards; }
+#fork img { animation: appear 800ms ease backwards; }
+#fork svg > circle { animation: appear 200ms 200ms ease backwards; }
+.odds, #fork .caption { animation: appear 400ms 1300ms ease backwards; }
+.lead { max-width: 42ch; margin: 0 0 40px; font-size: var(--lead); line-height: 32px; }
+.opening .find { max-width: 480px; }
+.opening .find > :not(.icon) { min-height: 56px; }
+#counts { --wait: 260ms; min-height: 24px; margin-top: 24px; color: var(--soft); }
+#counts b { color: var(--bone); }
+
+#fork { position: relative; aspect-ratio: 600 / 560; }
+/* The moon is in the middle of its picture, and the picture fades out before it ends. */
+#fork img { position: absolute; left: -16%; top: -12%; width: 136%; max-width: none; opacity: 0.7; mask: linear-gradient(to right, black 72%, transparent 98%), linear-gradient(black 70%, transparent 96%); mask-composite: intersect; }
+#fork svg { position: absolute; inset: 0; width: 100%; overflow: visible; }
+#fork path { fill: none; stroke-width: 2; stroke-dasharray: 1; }
+/* Where a line ends tells the same as its color. */
+#fork .won { --shade: 0.95; stroke: var(--good); fill: var(--good); }
+#fork .lost { --shade: 0.7; stroke: var(--bad); fill: var(--bad); }
+#fork g path { opacity: var(--shade); }
+#fork .real { stroke: url("#lead") var(--bone); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+#fork circle { stroke: none; }
+#fork svg > circle { fill: var(--bone); }
+.odds { position: absolute; left: 24%; display: flex; gap: 8px; align-items: baseline; font-size: var(--lead); line-height: 40px; }
+.odds .number { font-size: var(--title); }
+.odds.up { bottom: 88%; }
+.odds.down { top: 86.5%; }
+#fork .caption { position: absolute; top: 95%; left: 24%; color: var(--soft); }
+
+/* Plays once and explains: the match comes to the fork, the ways open, and one of them happens. */
+#fork .past { animation: grow 400ms var(--ease-out) backwards; }
+#fork g path { animation: grow 700ms var(--grow) var(--ease-out) backwards; }
+#fork g circle { animation: appear 200ms calc(var(--grow) + 500ms) backwards; }
+#fork .real:not(.past) { animation: grow 1500ms 1900ms cubic-bezier(0.77, 0, 0.175, 1) backwards; }
+
+section:not(.opening) { margin-top: 112px; }
+section ul { margin-top: 24px; }
+
+/* The verdicts hang from a zip line over the city, like those that carry players down the lanes. The
+   cable is brass: a thick bone line always means what happened in a match. Its middle stays in the
+   middle of the page, so the signs hang where it is drawn. */
+#verdicts { position: relative; padding: 80px 0 240px; overflow: hidden; background: linear-gradient(var(--night), #12302f 70%, #24504a); }
+#verdicts::after { content: ""; position: absolute; inset: auto 0 0; height: 230px; background: var(--night); mask: url(../data/processed/scenes/skyline.webp) center bottom / auto 230px repeat-x; }
+.ride { position: relative; z-index: 1; }
+.ride svg { position: absolute; top: 0; left: 50%; width: 2400px; height: 260px; margin-left: -1200px; }
+.ride path { fill: none; stroke: var(--brass); stroke-width: 3; }
+.rider { position: absolute; top: 0; left: calc(50% - 1200px); width: 56px; height: 56px; background: var(--bone); mask: url(../data/processed/scenes/zipline.png) center / contain no-repeat; offset-path: path("M0 12Q1200 152 2400 232"); offset-anchor: 50% 14%; offset-distance: 58%; }
+#verdicts ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; margin-top: 0; padding-top: 151px; }
+#verdicts li { padding: 24px; background: var(--panel); border-top: 4px solid; }
+#verdicts li { --rise: -24px; } /* let down from the cable */
+#verdicts li:nth-child(2) { --wait: 90ms; margin-top: 38px; }
+#verdicts li:nth-child(3) { --wait: 150ms; margin-top: 73px; }
+#verdicts h3 { display: flex; gap: 8px; align-items: center; font: 400 var(--title) / 40px var(--serif); }
+#verdicts li p { color: var(--bone); }
+#verdicts li .soft { margin-bottom: 16px; color: var(--soft); }
+.bar { position: relative; height: 16px; margin: 16px 0; background: var(--night); }
+.bar i { position: absolute; inset: 0 auto 0 0; width: var(--odds); background: currentColor; }
+.bar b { position: absolute; inset-block: -4px; left: var(--needed); width: 4px; margin-left: -2px; background: var(--bone); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ride { view-timeline: --ride; }
+    .rider { animation: ride linear both; animation-timeline: --ride; }
+    @keyframes ride { from { offset-distance: 12%; } to { offset-distance: 88%; } }
+  }
+}
+
+/* Room for the heads that rise above the cards. */
+#ready ul { display: grid; gap: 56px; margin-top: 56px; }
+#ready a { display: grid; grid-template-columns: 64px 1fr 152px 144px 496px; gap: 24px; align-items: center; padding: 8px 8px 8px 32px; background: var(--panel); text-decoration: none; transition: background-color 150ms ease; }
+#ready .avatar { width: 64px; height: 64px; background: var(--raised); }
+#ready strong { font: 400 var(--title) / 40px var(--serif); overflow-wrap: anywhere; }
+#ready .rank { display: flex; gap: 8px; align-items: center; }
+#ready .rank img { width: 40px; height: 40px; object-fit: contain; }
+#ready .heroes { height: 176px; }
+#ready .insights { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 16px 24px 24px 0; }
+.insights > span { display: grid; grid-template-columns: 24px 1fr; gap: 4px 16px; align-content: start; }
+.insights .icon { grid-row: 1 / 3; }
+.insights b { font-size: var(--lead); line-height: 24px; text-wrap: balance; }
+.insights span span { color: var(--soft); }
+
+#shows { position: relative; padding: 96px 0; }
+#shows::before { content: ""; position: absolute; inset: 0; background: url(../data/processed/scenes/street.webp) center 60% / cover; opacity: 0.55; mask: linear-gradient(transparent, black 30%, black 70%, transparent); }
+#shows > div { position: relative; }
+#shows ul { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+#shows a { display: grid; gap: 16px; height: 100%; padding: 24px; background: var(--panel); text-decoration: none; transition: background-color 150ms ease; }
+#shows h3 { font: 400 var(--title) / 40px var(--serif); }
+#shows .line { height: 128px; }
+
+h2 + p { margin-top: 8px; }
+.note { margin-top: 16px; color: var(--soft); font-size: var(--small); }
+/* The accounts, on paper. */
+#trust { padding: 80px 0; background: #e6d8b9; color: var(--night); }
+#trust .page { display: grid; gap: 0 64px; align-items: start; grid-template: "says odds" auto "solomon odds" 1fr / 2fr 3fr; }
+#trust .page > div:first-child { grid-area: says; }
+#trust .scroll { grid-area: odds; }
+/* He stands on the edge of the section. */
+#solomon { grid-area: solomon; align-self: end; position: relative; width: 296px; margin: 32px 0 -80px; }
+/* The picture ends in straight cuts, so a slanted card like those of the heroes takes over its edges.
+   The hair is free above it. */
+#solomon::before { content: ""; position: absolute; inset: 110px 0 0; background: var(--card); clip-path: polygon(36px 0, 296px 0, 272px 100%, 12px 100%); }
+#solomon img { position: relative; display: block; margin-left: 12px; clip-path: polygon(0 0, 100% 0, 100% 190px, 277px 190px, 260px 100%, 0 100%, 17px 190px, 0 190px); }
+#trust .note { color: #4a4f43; }
+#trust :is(th, td) { border-color: #cdbf9f; color: var(--night); }
+#trust td, #trust tbody th { font: 400 var(--title) / 40px var(--serif); }
+#faq { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; }
+#faq details { border-top: 1px solid var(--edge); }
+#faq summary { justify-content: space-between; width: 100%; padding: 24px 8px 24px 0; font-size: var(--lead); }
+#faq p { max-width: 60ch; padding-bottom: 32px; color: var(--soft); }
+
+@media (hover: hover) and (pointer: fine) { #ready a:hover, #shows a:hover { background: var(--raised); } }
+/* Too narrow for three signs side by side: the cable runs down beside them. */
+@media (max-width: 1247px) {
+  .ride svg, .rider { display: none; }
+  #verdicts ul { grid-template-columns: 1fr; gap: 16px; padding: 32px 24px 0 64px; }
+  #verdicts ul::before { content: ""; position: absolute; top: 0; bottom: -400px; left: 40px; width: 3px; background: var(--brass); }
+  #verdicts li, #verdicts li:nth-child(n + 2) { position: relative; margin-top: 0; }
+  #verdicts li::before { content: ""; position: absolute; top: 40px; left: -24px; width: 24px; height: 3px; background: var(--brass); }
+}
+@media (max-width: 1180px) {
+  .opening { grid-template-columns: 1fr; gap: 48px; min-height: 0; padding-top: 32px; }
+  #fork { width: 100%; max-width: 600px; }
+}
+@media (max-width: 960px) {
+  #faq { grid-template-columns: 1fr; gap: 24px; }
+  #trust .page { grid-template: "says" auto "odds" auto "solomon" auto / 1fr; gap: 24px; }
+  #solomon { margin-top: 0; }
+  #shows ul { grid-template-columns: 1fr; }
+  #ready a { grid-template-columns: 64px 1fr auto auto; padding: 24px 8px 8px; }
+  #ready .avatar { margin-left: 16px; }
+  #ready .record { margin-right: 16px; }
+  #ready .heroes { grid-column: 1 / -1; }
+  #ready .insights { grid-template-columns: 1fr 1fr; gap: 24px; padding: 16px; }
+}
+@media (max-width: 720px) {
+  section:not(.opening) { margin-top: 80px; }
+  .opening .find { max-width: none; }
+  #counts { min-height: 48px; }
+  .odds.up { bottom: 86%; }
+  .odds, #fork .caption { left: 18%; }
+  #fork .caption { top: 98%; right: 0; }
+  #fork { margin-bottom: 48px; }
+  #ready a { grid-template-columns: 80px 1fr; gap: 16px; }
+  #ready .insights { grid-template-columns: 1fr; }
+  #ready .rank, #ready .record { grid-column: 2; }
+  #ready .heroes { --slant: 24px; --out: 24px; --tall: 184px; height: 144px; margin-top: 16px; }
+}

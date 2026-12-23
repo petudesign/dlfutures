@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watch a match · Deadlock Futures</title>
+  <link rel="icon" href="logo.svg" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="watch.css" />
+  <link rel="stylesheet" href="frames.css" />
+  <header class="page top">
+    <a class="brand" href="./">Futures</a>
+    <nav class="site" aria-label="Site">
+      <a href="./#ready">Players</a>
+      <a href="./#shows">Tournaments</a>
+      <a href="./#trust">Accuracy</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <a id="back" hidden>All matches of this player</a>
+  </header>
+  <div class="page" role="alert"></div>
+  <main class="page" aria-busy="true">
+    <div id="title">
+      <h1></h1>
+      <nav id="modes" aria-label="Ways to look at this match">
+        <a aria-current="page">Watch the match</a>
+        <a id="explained">Odds explained</a>
+      </nav>
+    </div>
+    <div id="watch">
+      <section id="clip" aria-label="Your clip">
+        <video controls playsinline preload="auto" controlslist="noplaybackrate"></video>
+        <div id="tied-row">
+          <p id="tied"></p>
+          <button id="behind">Map is behind</button>
+          <button id="ahead">Map is ahead</button>
+          <button id="retie">Pick another moment</button>
+          <button class="remove-clip">Remove clip</button>
+        </div>
+      </section>
+      <section id="tie">
+        <h2>When was this?</h2>
+        <p>Pause the clip right when you die or get a kill, then pick that moment. The map follows the clip from there.</p>
+        <ol id="moments"></ol>
+        <form id="typed">
+          <label for="match-clock">Or write the match clock you see in the clip</label>
+          <div><input id="match-clock" inputmode="numeric" autocomplete="off" placeholder="14:46" aria-describedby="typed-trouble" /><button>Use this time</button></div>
+          <p id="typed-trouble" class="bad" role="status"></p>
+        </form>
+        <button class="remove-clip">Remove clip</button>
+      </section>
+      <section class="side"><div class="head"><h2>Your team</h2><p><b class="number"></b> to win</p></div><ul class="lineup-list"></ul><ul class="events"></ul></section>
+      <div id="field">
+        <canvas role="img" aria-label="Where everyone is on the map"></canvas>
+        <output></output>
+        <p id="now"></p>
+      </div>
+      <section class="side"><div class="head"><h2>Enemy team</h2><p><b class="number"></b> to win</p></div><ul class="lineup-list"></ul><ul class="events"></ul></section>
+      <div id="line">
+        <div id="curve"></div>
+        <input type="range" min="0" step="any" aria-label="Time in the match" />
+        <div id="marks"></div>
+      </div>
+      <div id="controls">
+        <button id="play" class="primary">Play</button>
+        <div role="group" aria-label="Speed" id="speeds"></div>
+        <button id="before">Previous fight</button>
+        <button id="after">Next fight</button>
+        <button id="whole" hidden>Show the whole map</button>
+        <button id="add-clip">Add your clip</button>
+        <input id="clip-file" type="file" accept="video/*,.mkv" hidden />
+        <p id="clip-trouble" class="bad" role="status"></p>
+      </div>
+    </div>
+    <p class="soft" id="how">Pick a player to follow them. The line is your team's chance to win: drag it to move in time. A cross is your death, and a sign below is a team fight: up was worth it, level a close call, down a bad idea. A dashed ring means the other team did not have that player on its map. A clip stays on your computer: it is not sent anywhere.</p>
+  </main>
+  <footer>
+    <div class="page">
+      <a class="brand" href="./">Futures</a>
+      <p>See what could have happened, and play the next one better.</p>
+      <nav class="site" aria-label="Footer">
+        <a href="./#ready">Players</a>
+        <a href="./#shows">Tournaments</a>
+        <a href="./#trust">Accuracy</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
+      <small>Match data from <a href="https://deadlock-api.com">deadlock-api.com</a>. Deadlock and its art belong to Valve. Deadlock Futures is not affiliated with Valve.</small>
+      <a class="up" href="#">Back to top</a>
+    </div>
+  </footer>
+  <script type="module" src="brand.js"></script>
+  <script type="module" src="watch.js"></script>
+</html>

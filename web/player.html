@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Player · Deadlock Futures</title>
+  <link rel="icon" href="logo.svg" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="player.css" />
+  <link rel="stylesheet" href="frames.css" />
+  <header class="page top">
+    <a class="brand" href="./">Futures</a>
+    <nav class="site" aria-label="Site">
+      <a href="./#ready">Players</a>
+      <a href="./#shows">Tournaments</a>
+      <a href="./#trust">Accuracy</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <form class="find">
+      <i class="icon" style="--icon: url(../data/processed/icons/search.svg)"></i>
+      <input name="player" aria-label="Player" placeholder="Name, id or profile link" autocomplete="off" required />
+      <button>Open</button>
+    </form>
+  </header>
+  <div class="page" role="alert"></div>
+  <main aria-busy="true">
+    <header id="overview">
+      <div class="page">
+        <img id="avatar" alt="" width="128" height="128" hidden />
+        <div>
+          <h1></h1>
+          <p id="record"></p>
+          <p id="span" class="soft"></p>
+        </div>
+        <p id="rank" hidden><img alt="" /><span></span></p>
+        <div id="latest">
+          <h2>Latest matches</h2>
+          <a href="#played"></a>
+          <ul></ul>
+        </div>
+        <ul id="facts" aria-label="Key numbers"></ul>
+      </div>
+    </header>
+
+    <nav id="contents" aria-label="On this page">
+     <div class="page">
+      <a class="brand" href="./">Futures</a>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#findings">What to work on</a></li>
+        <li><a href="#pool">Heroes</a></li>
+        <li><a href="#style">Play style</a></li>
+        <li><a href="#compare">Comparison</a></li>
+        <li><a href="#played">Matches</a></li>
+        <li><a href="#deaths">Deaths</a></li>
+        <li><a href="#parting">Parting</a></li>
+        <li><a href="#fights">Fights</a></li>
+        <li><a href="#turning">Turning points</a></li>
+      </ul>
+      <form class="find" id="quick" hidden>
+        <i class="icon" style="--icon: url(../data/processed/icons/search.svg)"></i>
+        <input name="player" aria-label="Player" placeholder="Name, id or profile link" autocomplete="off" required />
+        <button>Open</button>
+      </form>
+      <button id="seek" type="button" aria-label="Find a player" aria-expanded="false" aria-controls="quick"><i class="icon" style="--icon: url(../data/processed/icons/search.svg)"></i></button>
+     </div>
+    </nav>
+
+    <section class="page" id="findings">
+      <div class="work"><h2>Worth working on</h2><ul id="bad"></ul></div>
+      <div class="well"><h2>Going well</h2><ul id="good"></ul></div>
+      <div id="lately"><h2>Lately</h2><p></p><ul></ul></div>
+    </section>
+
+    <section class="page" id="pool">
+      <h2>Heroes</h2>
+      <p>Pick one to see only its numbers and matches.</p>
+      <ul id="heroes" aria-label="Show one hero"></ul>
+      <details>
+        <summary>What is a comfort pick?</summary>
+        <p>One of the three heroes this player has played most ever, with at least 40 matches and no fewer wins than bad luck explains.</p>
+      </details>
+    </section>
+
+    <section class="page" id="style" aria-live="polite">
+      <h2>Play style</h2>
+      <p id="style-basis"></p>
+      <div id="style-picture"></div>
+      <details>
+        <summary>How to read this</summary>
+        <p>Further out means doing more of it, which is not always better. A large point marks a difference that is at least fairly sure. Amounts are for 10 minutes. Joins kills is the share of the team's kills.</p>
+      </details>
+    </section>
+
+    <section class="page" id="compare" aria-live="polite">
+      <h2></h2>
+      <p id="against"></p>
+      <div id="boards"></div>
+      <details>
+        <summary>How sure is this?</summary>
+        <p>Sure means that luck alone would make such a difference less than once in 100, and fairly sure less than once in 20. About the same is a difference under 5% that is not sure. The number of matches still needed is an estimate, and grows if the difference shrinks.</p>
+      </details>
+      <div id="form">
+        <h3></h3>
+        <div id="standing" aria-hidden="true"><i></i><b></b></div>
+        <p id="guess"></p>
+        <p class="note"></p>
+      </div>
+    </section>
+
+    <section class="page" id="played" aria-labelledby="matches-title">
+      <h2 id="matches-title">Matches</h2>
+      <div class="bar">
+        <div id="results-filter" role="group" aria-label="Show results">
+          <button value="all" aria-pressed="true">All</button>
+          <button value="won" aria-pressed="false">Won</button>
+          <button value="lost" aria-pressed="false">Lost</button>
+        </div>
+        <p id="shown" class="soft" aria-live="polite"></p>
+      </div>
+      <div id="matches"></div>
+      <button id="more" hidden></button>
+    </section>
+
+    <section class="page" id="deaths">
+      <h2>Deaths</h2>
+      <p>Open one to watch the 15 seconds before it.</p>
+      <div id="kinds" role="group" aria-label="Show deaths"></div>
+      <p id="deaths-shown" class="soft" aria-live="polite"></p>
+      <ul id="death-list"></ul>
+      <button id="more-deaths" hidden></button>
+      <details>
+        <summary>What do the groups mean?</summary>
+        <p>"Others" are the other players in the same matches. A risk rose early if it passed 25% at least 5 seconds before the death. It knows all enemies, also those the player could not see.</p>
+      </details>
+    </section>
+
+    <section class="page" id="parting">
+      <h2>Parting from teammates</h2>
+      <p id="partings"></p>
+      <ul id="parting-list"></ul>
+      <button id="more-partings" hidden></button>
+      <details>
+        <summary>Why does it matter?</summary>
+        <p>Counted after the lanes, when the player is with a teammate on the enemy side, no enemy near, and 8 seconds later no teammate is close. In 1,500 matches a team whose players parted like that had about 1 point lower odds two minutes later. That does not prove the parting caused it.</p>
+      </details>
+    </section>
+
+    <section class="page" id="fights">
+      <h2>Fights against the odds</h2>
+      <p id="results"></p>
+      <div class="scroll">
+        <table id="odds">
+          <thead><tr><th>Odds when it began</th><th>Fights</th><th>Won</th><th>Expected</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Where do the odds come from?</summary>
+        <p>The number of players, their health and items, and how the match stood as the fight began. Many fights grow after that. Only fights with a clear winner are counted.</p>
+      </details>
+    </section>
+
+    <div class="page pair" id="turning">
+      <section>
+        <h2>When losses turned</h2>
+        <p id="turns"></p>
+        <ol id="minutes" aria-label="Lost turns by minute"></ol>
+      </section>
+      <section>
+        <h2>Mid boss</h2>
+        <p>How often the match was lost after trying to take it.</p>
+        <div class="scroll">
+          <table id="boss">
+            <thead><tr><th>Win chance at the time</th><th>Tries</th><th>Taken</th><th>Match lost</th><th>Usual</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">"Usual" is from high-rank matches. Trying may not be what caused the loss.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="page">
+      <a class="brand" href="./">Futures</a>
+      <p>See what could have happened, and play the next one better.</p>
+      <nav class="site" aria-label="Footer">
+        <a href="./#ready">Players</a>
+        <a href="./#shows">Tournaments</a>
+        <a href="./#trust">Accuracy</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
+      <small>Match data from <a href="https://deadlock-api.com">deadlock-api.com</a>. Deadlock and its art belong to Valve. Deadlock Futures is not affiliated with Valve.</small>
+      <a class="up" href="#">Back to top</a>
+    </div>
+  </footer>
+  <script type="module" src="brand.js"></script>
+  <script type="module" src="player.js"></script>
+</html>

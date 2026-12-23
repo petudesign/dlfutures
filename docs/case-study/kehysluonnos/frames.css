@@ -1,0 +1,168 @@
+/* Edges for every page. Load it last, after base.css and the page's own file.
+
+   One shape, the step: every corner goes in by whole pixels, so lines stay sharp at any size.
+     door    a hero: a stepped arch with rays behind the head
+     plate   everything else: four stepped corners
+     ticket  a plate with a hole punched in the edge where the picture ends
+   Brass is only around pictures. Selected is bone, a thicker line AND a mark or a filled name.
+   Shapes are painted as backgrounds, or cut from things that cannot have focus, so focus rings
+   are never cut. */
+
+@property --face { syntax: "<color>"; inherits: false; initial-value: #15201c; }
+@property --s { syntax: "<length>"; inherits: false; initial-value: 4px; } /* the step of a plate */
+@property --w { syntax: "<length>"; inherits: false; initial-value: 1px; } /* and the width of its line */
+@property --line { syntax: "<color>"; inherits: false; initial-value: #2a3933; }
+
+:root {
+  /* Duller than the enemy team's #e2a545 and the mid boss's #f0c04c, so it is never read as either. */
+  --brass: #a48a5c;
+  --hairline: #2a3933;
+}
+
+/* ---------- Door: <span class="door"><img></span> ---------- */
+.door {
+  --u: 2px;                       /* the step: 1px at 40, 2px at 56, 4px at 144, 6px in the opening */
+  --rim: 2px;                      /* the brass line */
+  --mat: 0px;                     /* dark between the line and the picture, for large ones */
+  --metal: var(--brass);
+  --ground: #22332d;
+  --arch: polygon(
+    0 100%, 0 calc(6 * var(--u)), var(--u) calc(6 * var(--u)), var(--u) calc(3 * var(--u)),
+    calc(3 * var(--u)) calc(3 * var(--u)), calc(3 * var(--u)) var(--u), calc(6 * var(--u)) var(--u), calc(6 * var(--u)) 0,
+    calc(100% - 6 * var(--u)) 0, calc(100% - 6 * var(--u)) var(--u), calc(100% - 3 * var(--u)) var(--u), calc(100% - 3 * var(--u)) calc(3 * var(--u)),
+    calc(100% - var(--u)) calc(3 * var(--u)), calc(100% - var(--u)) calc(6 * var(--u)), 100% calc(6 * var(--u)), 100% 100%);
+  position: relative; display: block; flex: none; overflow: hidden;
+  width: 56px; height: 72px;
+  background: var(--metal); clip-path: var(--arch);
+}
+.door::before { content: ""; position: absolute; inset: var(--rim); background: var(--night); clip-path: var(--arch); }
+.door > img {
+  position: absolute; inset: calc(var(--rim) + var(--mat));
+  width: calc(100% - 2 * (var(--rim) + var(--mat))); height: calc(100% - 2 * (var(--rim) + var(--mat)));
+  object-fit: cover; object-position: 50% 10%; clip-path: var(--arch);
+  background: var(--ground);
+}
+.door.large { --u: 4px; --mat: 2px; width: 144px; height: 184px; }
+.door.large > img {
+  background: repeating-conic-gradient(from -5deg at 50% 44%,
+    var(--ground) 0 9.6deg, color-mix(in srgb, var(--ground), var(--night) 42%) 10.4deg 19.6deg, var(--ground) 20deg);
+}
+.door.small { --u: 1px; width: 40px; height: 48px; }
+
+/* ---------- Plate: panels, rows, square pictures ---------- */
+html:root :is(.plate, #facts a, #form, #findings li, #matches a, #death-list a, #boards li, #kinds button,
+  #ready a, #shows a, #why, #fights button, #own-deaths li button, #things li, #things img, #avatar, .avatar, #rank) {
+  --plate:
+    linear-gradient(var(--face) 0 0) center / calc(100% - 2 * var(--w)) calc(100% - 4 * var(--s) - 2 * var(--w)) no-repeat,
+    linear-gradient(var(--face) 0 0) center / calc(100% - 2 * var(--s) - 2 * var(--w)) calc(100% - 2 * var(--s) - 2 * var(--w)) no-repeat,
+    linear-gradient(var(--face) 0 0) center / calc(100% - 4 * var(--s) - 2 * var(--w)) calc(100% - 2 * var(--w)) no-repeat,
+    linear-gradient(var(--line) 0 0) center / 100% calc(100% - 4 * var(--s)) no-repeat,
+    linear-gradient(var(--line) 0 0) center / calc(100% - 2 * var(--s)) calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--line) 0 0) center / calc(100% - 4 * var(--s)) 100% no-repeat;
+  background: var(--plate);
+  border-radius: 0;
+  transition: --face 150ms ease, --line 150ms ease, transform 160ms var(--ease-out);
+}
+/* The faces, instead of the backgrounds in the pages' own files. They cannot be see-through. */
+#facts a { --face: #0f1815; }
+#kinds button { --face: var(--raised); }
+#findings .work li { --face: color-mix(in srgb, var(--bad) 9%, var(--panel)); }
+#findings .well li { --face: color-mix(in srgb, var(--good) 7%, var(--panel)); }
+
+/* Square pictures: a brass line, a dark mat, and the picture whole inside the steps. */
+html:root :is(#avatar, .avatar, #things img, .plate.picture) { --s: 2px; --w: 2px; --line: var(--brass); --face: var(--night); padding: 6px; border: 0; clip-path: none; }
+html:root :is(img#avatar, .plate.picture.large) { --s: 4px; padding: 12px; }
+html:root #rank { --face: #0f1815; }
+
+/* ---------- Ticket: punched where the picture ends ---------- */
+@media (min-width: 961px) {
+  html:root body :is(.ticket, #matches a, #death-list a) {
+    --at: 76px;                   /* padding 8 + picture 56 + half of the gap 24 */
+    background:
+      radial-gradient(circle at var(--at) 0, var(--night) 5px, var(--line) 5.5px 6px, transparent 6.5px),
+      radial-gradient(circle at var(--at) 100%, var(--night) 5px, var(--line) 5.5px 6px, transparent 6.5px),
+      var(--plate);
+  }
+}
+
+/* ---------- Selected: bone, thicker, and marked ---------- */
+html:root :is(.plate.current, :is(#fights, #own-deaths) [aria-current="true"] button) {
+  --face: var(--raised); --line: var(--bone); --w: 2px;
+  background: radial-gradient(circle at calc(100% - 20px) 50%, var(--night) 5px, var(--bone) 5.5px 7px, transparent 7.5px), var(--plate);
+}
+/* Room for the mark, picked or not, so that nothing moves. */
+html:root :is(#fights button, #own-deaths li button, button.plate) { padding-right: 40px; }
+html:root #kinds [aria-pressed="true"] { --face: var(--bone); --line: var(--bone); color: var(--night); }
+
+/* The name is the door's sign. It is always there, and fills with bone when picked. */
+.sign { display: block; padding: 4px 8px; background: var(--raised); font-weight: 600; }
+[aria-pressed="true"] > .door { --metal: var(--bone); --rim: 5px; --mat: 0px; }
+[aria-pressed="true"] > .sign { background: var(--bone); color: var(--night); }
+
+/* ---------- Buttons, fields and the contents bar: one small step ---------- */
+html:root :is(button, .button, input:not([type="range"])):not(.hero, .plate, #info, #findings h3 button, #kinds button, #fights button, #own-deaths li button),
+html:root #contents li a {
+  --s: 3px; --face: var(--raised);
+  background:
+    linear-gradient(var(--face) 0 0) center / 100% calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--face) 0 0) center / calc(100% - 2 * var(--s)) 100% no-repeat;
+  border-radius: 0;
+  transition: --face 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
+}
+html:root #contents li a:not([aria-current]) { --face: transparent; }
+#contents li a { outline-offset: -2px; } /* the bar scrolls sideways and would cut a ring outside */
+html:root :is(.primary, #results-filter [aria-pressed="true"], #controls [aria-pressed="true"], .toggle[aria-pressed="true"]):is(button, .button) { --face: var(--bone) !important; color: var(--night); }
+
+/* ---------- Tables: a ledger's double rule under the head ---------- */
+tbody tr:first-child > * { border-top: 3px double var(--brass); }
+
+/* ---------- Between sections: a rule that steps down in the middle ---------- */
+.rule, main > :is(section, .pair):not(#findings, .opening, #why)::before {
+  content: ""; display: block; grid-column: 1 / -1; height: 8px; margin-bottom: 64px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8'%3E%3Cpath d='M0 .5H12.500V3.500H22.500V6.500H41.500V3.500H51.500V.5H64' fill='none' stroke='%23a48a5c'/%3E%3C/svg%3E") center top / 64px 8px no-repeat,
+    linear-gradient(var(--hairline) 0 0) left top / calc(50% - 32px) 1px no-repeat,
+    linear-gradient(var(--hairline) 0 0) right top / calc(50% - 32px) 1px no-repeat;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:root :is(a.plate, button.plate:not(.current), #facts a, #findings li:has(button), #matches a, #death-list a, #ready a, #shows a,
+    #fights li:not([aria-current="true"]) button, #own-deaths li:not([aria-current="true"]) button, #kinds [aria-pressed="false"]):hover { --face: var(--raised); --line: var(--brass); }
+  html:root #kinds [aria-pressed="false"]:hover { --face: var(--edge); }
+  html:root :is(button, .button):not(.primary, [aria-pressed="true"], .plate):hover { --face: var(--edge); }
+  :is(a, button):hover > .door { --metal: var(--bone); }
+}
+
+/* ---------- Where the doors stand ---------- */
+#findings li > .door { width: 48px; height: 56px; }
+#ready .heroes .door { width: 48px; height: 64px; }
+/* The pages' own files size these pictures without a door. This can go when those rules are deleted. */
+:is(#ready .heroes, #death-list) .door > img { width: calc(100% - 2 * var(--rim)); height: calc(100% - 2 * var(--rim)); background: var(--ground); }
+#cast .door { --u: 6px; width: auto; height: 400px; }
+#cast .door:nth-child(1) { --ground: #8e2a22; }
+#cast .door:nth-child(2) { --ground: #274558; }
+#cast .door:nth-child(3) { --ground: #2f6a54; }
+#cast .door:nth-child(4) { --ground: #7a4560; }
+#cast .door:nth-child(5) { --ground: #b9832a; }
+#cast .door:nth-child(even) { margin-top: 24px; }
+/* Room on all sides, or the row cuts the focus ring of the first hero. */
+#heroes { padding: 8px; margin-inline: -8px; }
+#heroes .sign { margin-top: 0; }
+#heroes .sign + * { margin-top: 8px; }
+#heroes button > :not(.door, .sign) { padding-inline: 8px; }
+/* The rule and its air are part of the section, so a jump may go right to its top. */
+main > :is(section, .pair):not(#findings, .opening, #why) { scroll-margin-top: 0; }
+@media (max-width: 960px) { #cast .door { height: 256px; } }
+@media (max-width: 720px) {
+  #cast .door { --u: 4px; height: 176px; }
+  #cast .door:nth-child(n + 4) { display: none; }
+  .rule, main > :is(section, .pair):not(#findings, .opening, #why)::before { margin-bottom: 40px; }
+  main > :is(section, .pair):not(#findings, .opening, #why) { scroll-margin-top: 16px; }
+  html:root img#avatar { --s: 2px; padding: 6px; }
+}
+
+/* Windows' high contrast mode drops painted backgrounds. */
+@media (forced-colors: active) {
+  html:root :is(.plate, #facts a, #findings li, #matches a, #death-list a, #boards li, #kinds button, #ready a, #shows a, #fights button, #own-deaths li button) { border: 1px solid; }
+  html:root :is([aria-current="true"] button, [aria-pressed="true"]) { border: 3px solid Highlight; }
+}

@@ -1,0 +1,153 @@
+/* Edges for every page. Load it last, after base.css and the page's own file.
+
+   One shape, the step: every corner goes in by whole pixels, so lines stay sharp at any size.
+     lineup  heroes side by side in slanted panels, with their names as the game letters them
+     face    a hero inside a card: only the picture, since the card is the frame
+     plate   everything else: four stepped corners
+     ticket  a plate with a hole punched in the edge where the picture ends
+   Brass is only around pictures that stand alone. Selected is bone, a thicker line AND a mark or a filled name.
+   Shapes are painted as backgrounds, or cut from things that cannot have focus, so focus rings
+   are never cut. */
+
+@property --face { syntax: "<color>"; inherits: false; initial-value: #15201c; }
+@property --s { syntax: "<length>"; inherits: false; initial-value: 4px; } /* the step of a plate */
+@property --w { syntax: "<length>"; inherits: false; initial-value: 1px; } /* and the width of its line */
+@property --line { syntax: "<color>"; inherits: false; initial-value: #2a3933; }
+
+:root {
+  /* Duller than the enemy team's #e2a545 and the mid boss's #f0c04c, so it is never read as either. */
+  --brass: #a48a5c;
+  --hairline: #2a3933;
+}
+
+/* ---------- Lineup: slanted panels side by side, the first one widest ---------- */
+.lineup { --slant: 40px; --between: 6px; display: flex; }
+.lineup > * { position: relative; flex: 1 0 212px; }
+.lineup > :first-child { flex: 1.5 0 280px; }
+.lineup > * + * { margin-left: calc(var(--between) - var(--slant)); }
+/* The hero stands in the panel and rises out of it by --out: above its top edge, and over the panel to its
+   left. All are drawn at one scale, --tall, however wide the panel is. The same picture is there twice:
+   the pane is cut to the slanted shape, and the spill behind it shows what comes out, fading before the names. */
+.panel { --left: var(--slant); --right: calc(100% - var(--slant)); position: absolute; inset: 0; }
+.panel > span { position: absolute; inset: 0; }
+.pane, #solomon, .trouble > img { --card: linear-gradient(200deg, var(--ground, #2c463d), color-mix(in srgb, var(--ground, #2c463d), var(--night) 72%) 80%); }
+.pane {
+  background: var(--card);
+  clip-path: polygon(var(--left) 0, 100% 0, var(--right) 100%, 0 100%);
+}
+.spill {
+  clip-path: polygon(-96px -96px, calc(100% + 96px) -96px, calc(100% + 96px) 0, 100% 0, var(--right) 100%, -96px 100%);
+}
+.lineup { --out: 48px; --tall: 232px; }
+.lineup > :first-child .panel { --left: 0px; }
+.lineup > :last-child .panel { --right: 100%; }
+/* Some pictures end at a straight edge, which would show above the panel: the edges fade. */
+.panel img {
+  position: absolute; top: calc(-1 * var(--out)); left: calc(50% + (var(--left) + var(--right) - 100%) / 4); height: var(--tall); width: auto; max-width: none; translate: -50% 0; transform-origin: 50% 100%;
+  mask: linear-gradient(to right, transparent, black 8%, black 92%, transparent) intersect, linear-gradient(transparent, black 5%);
+  transition: scale 300ms var(--ease-out), filter 200ms ease;
+}
+.spill img { mask: linear-gradient(to right, transparent, black 8%, black 92%, transparent) intersect, linear-gradient(transparent, black 5%, black 45%, transparent 64%); }
+/* Dark under the words, whatever the hero wears. */
+.pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--night) 12%, rgb(13 20 18 / 0.8) 40%, transparent 68%); }
+.nameplate { display: block; background: var(--bone); mask: var(--name) left center / contain no-repeat; }
+
+/* ---------- Face: <span class="face"><img></span> ---------- */
+.face { display: block; flex: none; width: 56px; height: 72px; overflow: hidden; background: #22332d; }
+.face > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+
+/* ---------- Plate: panels, rows, square pictures ---------- */
+html:root :is(.plate, #facts a, #form, #findings li, #matches a, :is(#death-list, #parting-list) a, #boards li, #kinds button,
+  #ready a, #shows a, #why, #fights button, :is(#own-deaths, #own-partings) li button, #things li, #avatar, #rank) {
+  --plate:
+    linear-gradient(var(--face) 0 0) center / calc(100% - 2 * var(--w)) calc(100% - 4 * var(--s) - 2 * var(--w)) no-repeat,
+    linear-gradient(var(--face) 0 0) center / calc(100% - 2 * var(--s) - 2 * var(--w)) calc(100% - 2 * var(--s) - 2 * var(--w)) no-repeat,
+    linear-gradient(var(--face) 0 0) center / calc(100% - 4 * var(--s) - 2 * var(--w)) calc(100% - 2 * var(--w)) no-repeat,
+    linear-gradient(var(--line) 0 0) center / 100% calc(100% - 4 * var(--s)) no-repeat,
+    linear-gradient(var(--line) 0 0) center / calc(100% - 2 * var(--s)) calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--line) 0 0) center / calc(100% - 4 * var(--s)) 100% no-repeat;
+  background: var(--plate);
+  border-radius: 0;
+  transition: --face 150ms ease, --line 150ms ease, transform 160ms var(--ease-out);
+}
+/* The faces, instead of the backgrounds in the pages' own files. They cannot be see-through. */
+#facts a { --face: #0f1815; }
+/* Brass and lighter than the numbers below: these open a match. Neither red nor green, which mean lost and won. */
+html:root #latest .plate { --face: #2d2718; --line: #6b5a38; }
+#kinds button { --face: var(--raised); }
+#findings .work li { --face: color-mix(in srgb, var(--bad) 9%, var(--panel)); }
+#findings .well li { --face: color-mix(in srgb, var(--good) 7%, var(--panel)); }
+
+/* The player's own picture: a brass line, a dark mat, and the picture whole inside the steps. */
+html:root #avatar { --s: 2px; --w: 2px; --line: var(--brass); --face: var(--night); padding: 6px; border: 0; clip-path: none; }
+html:root img#avatar { --s: 4px; padding: 12px; }
+html:root #rank { --face: #0f1815; }
+
+/* ---------- Ticket: punched where the picture ends ---------- */
+@media (min-width: 961px) {
+  html:root body :is(.ticket, #matches a, :is(#death-list, #parting-list) a) {
+    --at: 76px;                   /* padding 8 + picture 56 + half of the gap 24 */
+    background:
+      radial-gradient(circle at var(--at) 0, var(--night) 5px, var(--line) 5.5px 6px, transparent 6.5px),
+      radial-gradient(circle at var(--at) 100%, var(--night) 5px, var(--line) 5.5px 6px, transparent 6.5px),
+      var(--plate);
+  }
+}
+
+/* ---------- Selected: bone, thicker, and marked ---------- */
+html:root :is(.plate.current, :is(#fights, :is(#own-deaths, #own-partings)) [aria-current="true"] button) {
+  --face: var(--raised); --line: var(--bone); --w: 2px;
+  background: radial-gradient(circle at calc(100% - 20px) 50%, var(--night) 5px, var(--bone) 5.5px 7px, transparent 7.5px), var(--plate);
+}
+/* Room for the mark, picked or not, so that nothing moves. */
+html:root :is(#fights button, :is(#own-deaths, #own-partings) li button, button.plate) { padding-right: 40px; }
+html:root #kinds [aria-pressed="true"] { --face: var(--bone); --line: var(--bone); color: var(--night); }
+
+/* The picked hero stands on a thick line of bone, and the others lose their color. */
+#heroes [aria-pressed="true"] .pane { border-bottom: 8px solid var(--bone); }
+#heroes:has([aria-pressed="true"]) [aria-pressed="false"] .panel { filter: grayscale(1) brightness(0.7); }
+
+/* ---------- Buttons, fields and the contents bar: one small step ---------- */
+html:root :is(button, .button, input:not([type="range"])):not(.hero, .plate, #info, #findings h3 button, #kinds button, #fights button, :is(#own-deaths, #own-partings) li button),
+html:root #contents li a {
+  --s: 3px; --face: var(--raised);
+  background:
+    linear-gradient(var(--face) 0 0) center / 100% calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--face) 0 0) center / calc(100% - 2 * var(--s)) 100% no-repeat;
+  border-radius: 0;
+  transition: --face 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
+}
+html:root #contents li a:not([aria-current]) { --face: transparent; }
+#contents li a { outline-offset: -2px; } /* the bar scrolls sideways and would cut a ring outside */
+html:root :is(.primary, #results-filter [aria-pressed="true"], #controls [aria-pressed="true"], .toggle[aria-pressed="true"]):is(button, .button) { --face: var(--bone) !important; color: var(--night); }
+
+
+@media (hover: hover) and (pointer: fine) {
+  html:root :is(a.plate, button.plate:not(.current), #facts a, #findings li:has(button), #matches a, :is(#death-list, #parting-list) a, #ready a, #shows a,
+    #fights li:not([aria-current="true"]) button, :is(#own-deaths, #own-partings) li:not([aria-current="true"]) button, #kinds [aria-pressed="false"]):hover { --face: var(--raised); --line: var(--brass); }
+  html:root #latest .plate:hover { --face: #3a3220 !important; --line: var(--brass); }
+  html:root #kinds [aria-pressed="false"]:hover { --face: var(--edge); }
+  html:root :is(button, .button):not(.primary, [aria-pressed="true"], .plate):hover { --face: var(--edge); }
+  :is(#heroes button, #ready a):hover .panel img { scale: 1.04; }
+}
+
+/* ---------- Where the heroes stand ---------- */
+#findings li > .face { width: 48px; height: 56px; }
+/* Brass behind comfort picks and blue behind new heroes. They also differ in how light they are,
+   and the label below says the same. */
+#heroes .comfort { --ground: #7d5f28; }
+#heroes .new { --ground: #2d4f78; }
+/* It scrolls sideways when there are many. Room for the focus ring, which would be cut. */
+#heroes { --out: 56px; --tall: 328px; padding: 64px 8px 8px; margin-inline: -8px; }
+.heroes > * > .nameplate { position: absolute; left: 16px; bottom: 16px; width: min(96px, 100% - var(--slant) - 16px); height: 40px; }
+.heroes > :first-child > .nameplate { left: 24px; width: min(136px, 100% - var(--slant) - 24px); height: 56px; }
+.heroes.lineup > * { flex-basis: 0; }
+@media (max-width: 720px) {
+  html:root img#avatar { --s: 2px; padding: 6px; }
+}
+
+/* Windows' high contrast mode drops painted backgrounds. */
+@media (forced-colors: active) {
+  html:root :is(.plate, #facts a, #findings li, #matches a, :is(#death-list, #parting-list) a, #boards li, #kinds button, #ready a, #shows a, #fights button, :is(#own-deaths, #own-partings) li button) { border: 1px solid; }
+  html:root :is([aria-current="true"] button, [aria-pressed="true"]) { border: 3px solid Highlight; }
+}
